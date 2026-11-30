@@ -40,6 +40,14 @@ void main() {
       ),
       findsOneWidget,
     );
+    expect(
+      find.textContaining('Voice input is unavailable in this app environment'),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('discovery-response-field')),
+      findsOneWidget,
+    );
     expect(find.text("It's Kavi's turn (1 of 2)."), findsOneWidget);
     await _answer(tester, 'Maybe Venus spins very slowly.');
     expect(find.text("It's Mina's turn (2 of 2)."), findsOneWidget);
@@ -117,10 +125,7 @@ void main() {
     );
     await tester.pumpWidget(
       MaterialApp(
-        home: DiscoverySessionScreen(
-          session: session,
-          sessionService: service,
-        ),
+        home: DiscoverySessionScreen(session: session, sessionService: service),
       ),
     );
 
@@ -128,7 +133,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Pause discovery'));
     await tester.pumpAndSettle();
-    expect(find.text('Take your time. The discovery is paused.'), findsOneWidget);
+    expect(
+      find.text('Take your time. The discovery is paused.'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.byKey(const ValueKey('resume-discovery-button')));
     await tester.pumpAndSettle();
@@ -141,10 +149,7 @@ void main() {
     await tester.tap(find.text('End and see summary'));
     await tester.pumpAndSettle();
 
-    expect(
-      find.textContaining('This is a partial summary'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('This is a partial summary'), findsOneWidget);
     expect(find.text('The group challenge was not answered.'), findsOneWidget);
   });
 

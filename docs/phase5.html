@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#126b62">
+  <meta name="description" content="A beginner-friendly guide to Phase 5 browser voice input in NammaWorld Young Explorers.">
+  <title>Phase 5 Learning Guide | NammaWorld Young Explorers</title>
+  <style>
+    :root {
+      --ink: #193733;
+      --muted: #58716c;
+      --teal: #126b62;
+      --teal-dark: #0c514b;
+      --mint: #e8f5ef;
+      --paper: #fffefa;
+      --canvas: #f3f7f3;
+      --sun: #f4c95d;
+      --line: #dce8df;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 16px/1.65 "Segoe UI", Arial, sans-serif;
+    }
+
+    header {
+      padding: 48px 20px 38px;
+      background: linear-gradient(135deg, #0c514b, #168578);
+      color: white;
+    }
+
+    .hero, main, footer {
+      width: min(100% - 32px, 1040px);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: #d8f1e7;
+      font-size: .85rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 10px 0;
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      line-height: 1.12;
+    }
+
+    h2 { margin: 0 0 10px; font-size: clamp(1.35rem, 4vw, 1.8rem); }
+    h3 { margin: 22px 0 8px; font-size: 1.12rem; }
+    p { margin: 10px 0; }
+
+    .tagline {
+      color: #fff4cb;
+      font-size: 1.12rem;
+      font-weight: 750;
+    }
+
+    .hero p { max-width: 720px; margin-bottom: 0; }
+    main { padding: 22px 0 42px; }
+
+    .section {
+      margin: 18px 0;
+      padding: clamp(20px, 4vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: 0 8px 26px rgb(25 55 51 / 5%);
+    }
+
+    .lead { color: var(--muted); margin-top: 0; }
+
+    .pill-row, .grid, .flow, .file-grid, .results {
+      display: grid;
+      gap: 12px;
+    }
+
+    .pill-row { display: flex; flex-wrap: wrap; margin-top: 20px; }
+
+    .pill {
+      padding: 6px 12px;
+      border: 1px solid rgb(255 255 255 / 28%);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 10%);
+      font-size: .88rem;
+    }
+
+    .grid, .file-grid, .results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card, .node, .file, .result {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: white;
+    }
+
+    .card h3, .file h3 { margin-top: 0; }
+    .card p, .file p { color: var(--muted); margin-bottom: 0; }
+
+    .note, .warning {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--teal);
+      border-radius: 0 12px 12px 0;
+      background: var(--mint);
+    }
+
+    .warning {
+      border-left-color: var(--sun);
+      background: #fff8df;
+    }
+
+    .flow {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: stretch;
+      margin: 18px 0;
+    }
+
+    .node {
+      display: grid;
+      align-content: center;
+      min-height: 92px;
+      text-align: center;
+    }
+
+    .node strong { color: var(--teal-dark); }
+    .node span { color: var(--muted); font-size: .88rem; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { color: var(--teal-dark); }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #eef4ef;
+      color: #164b42;
+      font: .9em Consolas, "Courier New", monospace;
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 12px 0;
+      padding: 16px;
+      border-radius: 12px;
+      background: #173c38;
+      color: #f3fff7;
+      line-height: 1.6;
+    }
+
+    pre code { padding: 0; background: transparent; color: inherit; }
+    .file code { font-weight: 750; }
+    .result strong, .result span { display: block; }
+    .result span { color: var(--muted); font-size: .92rem; }
+    .pass { color: var(--teal-dark); font-weight: 800; }
+    .partial { color: #765a00; font-weight: 800; }
+
+    footer {
+      padding: 12px 0 34px;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      header { padding-top: 34px; }
+      .grid, .file-grid, .results { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      table { font-size: .92rem; }
+      th, td { padding: 9px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div class="eyebrow">NammaWorld Young Explorers · Phase 5</div>
+      <h1>Speak, edit, then share</h1>
+      <div class="tagline">Little Voices. Big Discoveries.</div>
+      <p>This guide explains the browser voice input added to the existing Venus response turns and records what was actually tested.</p>
+      <div class="pill-row">
+        <span class="pill">Opt-in browser speech</span>
+        <span class="pill">Editable transcript</span>
+        <span class="pill">Text fallback</span>
+        <span class="pill">No live AI or audio storage</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>1. What Phase 5 adds</h2>
+      <p class="lead">Child speech-to-text is an optional way to enter an idea: recognized words go into the same editable field used for typed answers. The child reviews the text and taps Share idea. The Discovery Guide displays prepared demo text; it does not speak aloud.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Child speech-to-text</h3>
+          <p>Nothing listens until the child taps Speak your idea. The app shows permission, listening, processing, transcript, error, and unavailable states.</p>
+        </article>
+        <article class="card">
+          <h3>Guide text-to-speech</h3>
+          <p>Not implemented. The Discovery Guide shows prepared text responses; they are not spoken and are not generated by a live AI service.</p>
+        </article>
+      </div>
+      <p class="warning"><strong>Manual status:</strong> Browser testing confirmed English and Tamil recognition, transcript editing and submission, next-child turn progression, typed fallback, and Tanglish text-only fallback. Results apply to the tested browser/session; support can vary elsewhere.</p>
+    </section>
+
+    <section class="section">
+      <h2>2. How a response travels through the app</h2>
+      <div class="flow" role="img" aria-label="The child taps the microphone, the browser may return speech text, the child edits it, and the existing response service submits it.">
+        <div class="node"><strong>Tap to speak</strong><span>Opt-in; request permission</span></div>
+        <div class="node"><strong>Browser result</strong><span>Only actual recognition events</span></div>
+        <div class="node"><strong>Review + edit</strong><span>Text goes in the normal response field</span></div>
+        <div class="node"><strong>Tap Share idea</strong><span>Existing turn and validation logic</span></div>
+      </div>
+      <ol>
+        <li>The child taps <strong>Speak your idea</strong>. The browser may ask for microphone permission.</li>
+        <li>If supported, the browser reports listening and sends recognition events. The app uses those events as transcript text; it does not invent a successful result.</li>
+        <li>The words appear in the existing editable response field. The child can correct or remove them.</li>
+        <li>Voice and typed answers both use the same existing <code>submitTextResponse</code> flow, including its length checks and turn order.</li>
+      </ol>
+      <p class="note"><strong>Important:</strong> Dictation does not submit automatically. The child must tap Share idea after checking the transcript.</p>
+    </section>
+
+    <section class="section">
+      <h2>3. Languages and browser behavior</h2>
+      <table>
+        <thead><tr><th>Guide language</th><th>Voice behavior in this implementation</th></tr></thead>
+        <tbody>
+          <tr><td>Simple English</td><td>Requests the browser locale <code>en-IN</code>.</td></tr>
+          <tr><td>Tamil</td><td>Requests the browser locale <code>ta-IN</code>. Recognition was confirmed in the manual browser test.</td></tr>
+          <tr><td>Tanglish</td><td>Voice is deliberately not enabled; use the text field.</td></tr>
+        </tbody>
+      </table>
+      <p>The web service checks for the standard <code>SpeechRecognition</code> API and the prefixed <code>webkitSpeechRecognition</code> API. Browser, operating-system, network, permission, and locale support can vary. Manual results confirm the tested session only; they do not guarantee support on other devices or browsers.</p>
+    </section>
+
+    <section class="section">
+      <h2>4. Files added and updated</h2>
+      <p>The voice API is isolated behind a service. The UI does not contain browser-specific JavaScript calls, and no new package dependency was introduced.</p>
+      <div class="file-grid">
+        <article class="file">
+          <h3>New service and control files</h3>
+          <p><code>lib/features/discovery/services/voice_recognition_service.dart</code><br>Shared states and service contract used by the UI and tests.</p>
+          <p><code>lib/features/discovery/services/voice_recognition_factory.dart</code><br>Selects the browser implementation or non-web fallback.</p>
+          <p><code>lib/features/discovery/services/voice_recognition_web.dart</code><br>Feature-detects the Web Speech API and handles browser recognition events.</p>
+          <p><code>lib/features/discovery/services/voice_recognition_stub.dart</code><br>Reports voice as unavailable outside supported web environments.</p>
+          <p><code>lib/features/discovery/presentation/widgets/voice_response_controls.dart</code><br>Shows voice controls and transfers recognized words into the editable field.</p>
+        </article>
+        <article class="file">
+          <h3>Updated app files</h3>
+          <p><code>lib/features/discovery/presentation/discovery_session_screen.dart</code><br>Owns and disposes the recognition service for the current Venus session.</p>
+          <p><code>lib/features/discovery/presentation/widgets/response_entry_card.dart</code><br>Keeps the typed response field and adds voice controls above it.</p>
+          <p><code>README.md</code><br>Documents voice behavior, privacy, manual browser results, and validation status.</p>
+          <p><code>test/features/discovery/discovery_flow_test.dart</code><br>Confirms the unsupported-state message and text field remain in the Venus flow.</p>
+        </article>
+        <article class="file">
+          <h3>Tests and guide</h3>
+          <p><code>test/features/discovery/voice_response_controls_test.dart</code><br>Uses a test double to exercise voice control states, editing, retry, locales, and shared submission behavior.</p>
+          <p><code>docs/phase5.html</code><br>This beginner-friendly implementation and verification guide.</p>
+          <p>No changes were made to <code>pubspec.yaml</code>; no new dependency is required.</p>
+        </article>
+        <article class="file">
+          <h3>Kept out of scope</h3>
+          <p>The prepared Venus conversation, room service, and earlier phase guides were preserved. No backend, live AI, real multiplayer, audio recording, or Discovery Guide text-to-speech was added.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>5. Privacy and limitations</h2>
+      <ul>
+        <li>The app does not save raw audio recordings. Browser speech providers may process audio according to their own service and privacy rules.</li>
+        <li>Voice recognition is opt-in. If it is unavailable or permission is denied, the child can type instead.</li>
+        <li>The transcript is editable and is submitted only after the child taps Share idea.</li>
+        <li>The transcript and response are held in the current app session; they are not sent to a NammaWorld server.</li>
+        <li>Child speech-to-text is separate from guide output. The Discovery Guide only displays prepared demo text; guide text-to-speech is not implemented and the guide is not live generative AI.</li>
+        <li>Manual English and Tamil recognition and the response flow were confirmed in the tested browser/session. Other browsers, devices, accents, and noisy environments were not validated.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>6. Checks actually run</h2>
+      <div class="results">
+        <div class="result"><strong class="pass">flutter analyze — Passed</strong><span>Final run reported “No issues found!”.</span></div>
+        <div class="result"><strong class="pass">flutter test --no-test-assets — Passed</strong><span>All 38 tests passed. This supported option skips building the test asset bundle, including shaders, before running tests.</span></div>
+        <div class="result"><strong class="partial">Standard flutter test — Still fails</strong><span>On Windows, <code>impellerc</code> cannot write <code>stretch_effect.frag</code> and <code>ink_sparkle.frag</code> while Flutter builds test assets. The asset-bundling step is skipped by the passing command above; this does not prove shader asset compilation succeeds.</span></div>
+        <div class="result"><strong class="partial">Web build to repository output — Failed</strong><span><code>flutter build web --output=build\phase5\web</code> could not delete the generated assets directory under OneDrive.</span></div>
+        <div class="result"><strong class="pass">Web build outside OneDrive — Passed</strong><span>PowerShell command: <code>$output = Join-Path $env:TEMP 'nammaworld-phase5\web'; flutter build web --output="$output"</code>. It built successfully to <code>%TEMP%\nammaworld-phase5\web</code>.</span></div>
+        <div class="result"><strong class="pass">Chrome launch after build-directory fix — Passed</strong><span>The normal launch first reproduced a OneDrive access error. After setting the build directory outside OneDrive, <code>flutter run -d chrome --web-port=8765</code> connected to Chrome and an HTTP GET returned the NammaWorld Flutter app page.</span></div>
+        <div class="result"><strong class="pass">Manual browser flow — Passed</strong><span>English and Tamil recognition, transcript editing, response submission, next-child turn progression, typed fallback, and Tanglish text-only fallback were confirmed.</span></div>
+        <div class="result"><strong class="partial">flutter pub get — Not run</strong><span>No dependency manifest changed and no package was added.</span></div>
+      </div>
+      <p>The successful web build printed a Wasm dry-run advisory and a normal Material icon tree-shaking message. Neither prevented the build from succeeding.</p>
+    </section>
+
+    <section class="section">
+      <h2>7. Launch and manual browser results</h2>
+      <p>Use a Windows VS Code terminal opened at the repository root. The normal command is shown first. This computer's normal launch originally failed because Flutter could not access generated files in OneDrive; the fix and successful Chrome launch are verified below.</p>
+      <h3>Normal launch</h3>
+      <pre><code>flutter run -d chrome</code></pre>
+      <h3>Windows OneDrive build-directory fix</h3>
+      <pre><code>flutter config --build-dir=..\..\..\..\AppData\Local\Temp\nammaworld-flutter-build
+flutter run -d chrome --web-port=8765</code></pre>
+      <p>This was verified from the repository root: the first launch failed on <code>build/phase2\flutter_assets</code>; after applying the setting, Flutter connected to Chrome and <code>http://127.0.0.1:8765/</code> returned the NammaWorld app page. The current build-directory setting is the external path shown above. Check it with <code>flutter config --list</code>.</p>
+      <p><code>flutter config --build-dir</code> changes Flutter's machine-wide setting. Its relative value is resolved from the project root, so verify the path before using it from a different repository. This avoids the OneDrive build folder but does not repair its access issue. To restore the old setting (which reproduced the error here), run:</p>
+      <pre><code>flutter config --build-dir=build/phase2</code></pre>
+      <p>The following manual browser checks were confirmed. Automated fake-service tests are reported separately above and are not evidence of live microphone recognition.</p>
+      <table>
+        <thead><tr><th>Manual check</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>English speech recognition produced an editable transcript.</td><td>PASS</td></tr>
+          <tr><td>Tamil speech recognition worked.</td><td>PASS</td></tr>
+          <tr><td>Edited transcript was submitted as the response.</td><td>PASS</td></tr>
+          <tr><td>Submitted response appeared and the next child's turn began.</td><td>PASS</td></tr>
+          <tr><td>Typed text response fallback remained usable.</td><td>PASS</td></tr>
+          <tr><td>Tanglish voice stayed unavailable while text entry remained available.</td><td>PASS</td></tr>
+        </tbody>
+      </table>
+      <p>These results describe the tested browser/session only. They do not establish support across all browsers, devices, locales, or permission configurations.</p>
+      <p class="note"><strong>Preserved:</strong> The Phase 1, prerequisites, Phase 2, Phase 3, and Phase 4 guides are unchanged. The three frozen GitHub Copilot instruction files are also unchanged.</p>
+    </section>
+
+    <section class="section">
+      <h2>8. Review before the next phase</h2>
+      <p>Phase 5 provides child speech-to-text only. Discovery Guide text-to-speech remains a future enhancement; its current responses are prepared demo text, not live generative AI. No files were staged, committed, or pushed for this work.</p>
+    </section>
+  </main>
+
+  <footer>Phase 5 learning guide · Browser speech is optional · Text fallback remains available</footer>
+</body>
+</html>

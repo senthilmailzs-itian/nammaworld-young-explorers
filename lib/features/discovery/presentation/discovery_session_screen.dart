@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/discovery_content.dart';
 import '../models/discovery_session.dart';
+import '../services/voice_recognition_factory.dart';
 import '../services/discovery_session_service.dart';
+import '../services/voice_recognition_service.dart';
 import 'discovery_summary_screen.dart';
 import 'widgets/guide_prompt_card.dart';
 import 'widgets/response_entry_card.dart';
@@ -12,10 +14,12 @@ class DiscoverySessionScreen extends StatefulWidget {
     super.key,
     required this.session,
     required this.sessionService,
+    this.voiceRecognitionService,
   });
 
   final DiscoverySession session;
   final DiscoverySessionService sessionService;
+  final VoiceRecognitionService? voiceRecognitionService;
 
   @override
   State<DiscoverySessionScreen> createState() => _DiscoverySessionScreenState();
@@ -24,11 +28,18 @@ class DiscoverySessionScreen extends StatefulWidget {
 class _DiscoverySessionScreenState extends State<DiscoverySessionScreen> {
   final _responseController = TextEditingController();
   late DiscoverySession _session = widget.session;
+  late final VoiceRecognitionService _voiceService =
+      widget.voiceRecognitionService ?? createVoiceRecognitionService();
+  late final bool _ownsVoiceService = widget.voiceRecognitionService == null;
   String? _errorMessage;
   bool _isEnding = false;
 
   @override
   void dispose() {
+    _voiceService.cancel();
+    if (_ownsVoiceService) {
+      _voiceService.dispose();
+    }
     _responseController.dispose();
     super.dispose();
   }
@@ -50,6 +61,7 @@ class _DiscoverySessionScreenState extends State<DiscoverySessionScreen> {
         _session,
         _responseController.text,
       );
+      _voiceService.reset();
       setState(() {
         _session = updated;
         _errorMessage = null;
@@ -249,6 +261,8 @@ class _DiscoverySessionScreenState extends State<DiscoverySessionScreen> {
             controller: _responseController,
             onSubmit: _submitTextResponse,
             errorMessage: _errorMessage,
+            voiceService: _voiceService,
+            language: language,
           ),
         ],
       ),
@@ -266,6 +280,8 @@ class _DiscoverySessionScreenState extends State<DiscoverySessionScreen> {
             controller: _responseController,
             onSubmit: _submitTextResponse,
             errorMessage: _errorMessage,
+            voiceService: _voiceService,
+            language: language,
           ),
         ],
       ),
