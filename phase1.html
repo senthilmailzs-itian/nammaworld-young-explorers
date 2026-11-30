@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#126b62">
+  <meta name="description" content="A beginner-friendly guide to the NammaWorld Young Explorers Phase 1 Flutter foundation.">
+  <title>Phase 1 Learning Guide | NammaWorld Young Explorers</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #193733;
+      --muted: #58716c;
+      --teal: #126b62;
+      --teal-dark: #0c514b;
+      --mint: #e8f5ef;
+      --paper: #fffefa;
+      --canvas: #f3f7f3;
+      --sun: #f4c95d;
+      --blue: #eaf3fb;
+      --line: #dce8df;
+      --shadow: 0 16px 42px rgba(27, 74, 64, .09);
+      font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--teal-dark);
+      text-underline-offset: .18em;
+    }
+
+    a:hover {
+      color: #087c6e;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #e1a92a;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    code,
+    pre {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    code {
+      overflow-wrap: anywhere;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 26px max(24px, calc((100% - 1120px) / 2)) 70px;
+      background:
+        radial-gradient(circle at 88% 21%, rgba(244, 201, 93, .26) 0 7px, transparent 8px),
+        radial-gradient(circle at 91% 34%, rgba(244, 201, 93, .19) 0 4px, transparent 5px),
+        linear-gradient(130deg, #0c514b 0%, #126b62 58%, #278c77 100%);
+      color: white;
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -85px;
+      bottom: -180px;
+      width: 410px;
+      height: 410px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 50%;
+      box-shadow: 0 0 0 34px rgba(255, 255, 255, .035), 0 0 0 72px rgba(255, 255, 255, .025);
+      content: "";
+      pointer-events: none;
+    }
+
+    .topbar,
+    .hero-content,
+    .hero-facts {
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: white;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--sun);
+      color: var(--teal-dark);
+      font-size: 21px;
+    }
+
+    .topbar nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .topbar nav a {
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: #effaf5;
+      font-size: .88rem;
+      text-decoration: none;
+    }
+
+    .topbar nav a:hover {
+      background: rgba(255, 255, 255, .13);
+    }
+
+    .hero-content {
+      max-width: 1120px;
+      margin: 61px auto 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, .27);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .09);
+      color: #f3f8d9;
+      font-size: .81rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 17px 0 12px;
+      font-size: clamp(2.35rem, 6vw, 4.5rem);
+      letter-spacing: -.045em;
+      line-height: 1.08;
+    }
+
+    .hero-lead {
+      max-width: 680px;
+      margin-bottom: 8px;
+      color: #e6f4ed;
+      font-size: clamp(1.05rem, 2.2vw, 1.24rem);
+    }
+
+    .tagline {
+      color: #ffdf86;
+      font-weight: 700;
+      letter-spacing: .015em;
+    }
+
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 1120px;
+      margin: 30px auto 0;
+    }
+
+    .hero-facts span {
+      padding: 8px 13px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .1);
+      color: #f7fff9;
+      font-size: .9rem;
+    }
+
+    main {
+      width: min(100% - 40px, 1000px);
+      margin: -28px auto 70px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro-card,
+    .section-card {
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .intro-card {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 26px;
+      padding: clamp(23px, 4vw, 38px);
+    }
+
+    .intro-card h2 {
+      margin-bottom: 8px;
+      font-size: 1.45rem;
+    }
+
+    .intro-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .quick-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      align-content: center;
+    }
+
+    .quick-fact {
+      padding: 13px;
+      border-radius: 14px;
+      background: var(--mint);
+    }
+
+    .quick-fact strong,
+    .quick-fact span {
+      display: block;
+    }
+
+    .quick-fact strong {
+      color: var(--teal-dark);
+      font-size: .94rem;
+    }
+
+    .quick-fact span {
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.4;
+    }
+
+    .contents {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 24px 0 30px;
+      padding: 17px 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 254, 250, .85);
+    }
+
+    .contents strong {
+      width: 100%;
+      font-size: .9rem;
+    }
+
+    .contents a {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--mint);
+      font-size: .82rem;
+      text-decoration: none;
+    }
+
+    .section-card {
+      margin-top: 20px;
+      padding: clamp(23px, 4vw, 38px);
+      scroll-margin-top: 20px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .section-number {
+      display: grid;
+      flex: 0 0 43px;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--mint);
+      color: var(--teal-dark);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 3px;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      letter-spacing: -.02em;
+      line-height: 1.25;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .mini-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .mini-card h3 {
+      margin: 0 0 7px;
+      font-size: 1.02rem;
+    }
+
+    .mini-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .note {
+      margin: 18px 0 0;
+      padding: 15px 17px;
+      border-left: 4px solid var(--sun);
+      border-radius: 0 12px 12px 0;
+      background: #fff8df;
+      color: #59491d;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps li {
+      min-height: 145px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: linear-gradient(160deg, #fff, #f8fbf7);
+    }
+
+    .steps .step-icon {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 1.4rem;
+    }
+
+    .steps strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .steps span:last-child {
+      display: block;
+      color: var(--muted);
+      font-size: .87rem;
+      line-height: 1.5;
+    }
+
+    .tree {
+      overflow-x: auto;
+      margin-top: 16px;
+      padding: 19px;
+      border: 1px solid #d5e5e3;
+      border-radius: 15px;
+      background: #f5faf8;
+      color: #24554e;
+      font-size: .9rem;
+      white-space: pre;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1.2fr;
+      gap: 13px;
+      align-items: stretch;
+    }
+
+    .flow-node {
+      display: grid;
+      min-height: 92px;
+      place-items: center;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: white;
+      text-align: center;
+    }
+
+    .flow-node code {
+      color: var(--teal-dark);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .flow-arrow {
+      align-self: center;
+      color: var(--teal);
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .flow-branches {
+      display: grid;
+      gap: 10px;
+    }
+
+    .flow-branches .flow-node {
+      min-height: 0;
+      padding: 12px;
+    }
+
+    .flow-label {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .file-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .file-list li {
+      display: grid;
+      grid-template-columns: minmax(210px, .75fr) 1.25fr;
+      gap: 12px;
+      align-items: start;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .file-list code {
+      color: var(--teal-dark);
+      font-size: .87rem;
+      font-weight: 700;
+    }
+
+    .file-list span {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .glossary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .glossary article {
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--blue);
+    }
+
+    .glossary h3 {
+      margin: 0 0 4px;
+      color: #234f70;
+      font-size: 1rem;
+    }
+
+    .glossary p {
+      margin: 0;
+      color: #496476;
+      font-size: .9rem;
+    }
+
+    .command-block {
+      margin: 12px 0 22px;
+      overflow-x: auto;
+      padding: 15px 17px;
+      border-radius: 12px;
+      background: #173c38;
+      color: #f3fff7;
+      font-size: .9rem;
+      line-height: 1.65;
+    }
+
+    .command-block code {
+      color: inherit;
+    }
+
+    .command-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .command-item {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 13px;
+      align-items: start;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .command-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .command-item code {
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+
+    .command-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 11px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 33px;
+    }
+
+    .checklist li::before {
+      position: absolute;
+      left: 0;
+      top: 1px;
+      display: grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--mint);
+      color: var(--teal-dark);
+      content: "✓";
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .result {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 13px;
+      background: var(--mint);
+    }
+
+    .result-mark {
+      color: var(--teal-dark);
+      font-weight: 900;
+    }
+
+    .result strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .result span:last-child {
+      display: block;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .phase-next {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 22px;
+      border-radius: 17px;
+      background: linear-gradient(120deg, #fff7db, #fffdf5);
+    }
+
+    .phase-next .next-icon {
+      display: grid;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      border-radius: 18px;
+      background: var(--sun);
+      font-size: 1.5rem;
+    }
+
+    .phase-next h3 {
+      margin: 0 0 4px;
+    }
+
+    .phase-next p {
+      margin: 0;
+      color: #65562b;
+    }
+
+    .footer {
+      padding: 28px 20px 38px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .88rem;
+    }
+
+    .footer strong {
+      color: var(--teal-dark);
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        padding: 20px 22px 58px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .topbar nav {
+        gap: 3px;
+      }
+
+      .topbar nav a {
+        padding: 6px 8px;
+        font-size: .78rem;
+      }
+
+      .hero-content {
+        margin-top: 45px;
+      }
+
+      main {
+        width: min(100% - 28px, 1000px);
+      }
+
+      .intro-card {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-arrow {
+        justify-self: center;
+        transform: rotate(90deg);
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        font-size: 15px;
+      }
+
+      .topbar {
+        flex-direction: column;
+      }
+
+      .topbar nav {
+        justify-content: flex-start;
+      }
+
+      .hero-content {
+        margin-top: 35px;
+      }
+
+      .hero-facts {
+        gap: 7px;
+      }
+
+      .hero-facts span {
+        padding: 7px 9px;
+        font-size: .8rem;
+      }
+
+      .quick-facts,
+      .card-grid,
+      .glossary,
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .steps li {
+        min-height: 0;
+      }
+
+      .file-list li,
+      .command-item {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .phase-next {
+        grid-template-columns: 1fr;
+      }
+
+      .section-card {
+        padding: 22px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="topbar">
+      <a class="brand" href="#top" aria-label="NammaWorld Phase 1 guide home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>NammaWorld Young Explorers</span>
+      </a>
+      <nav aria-label="Guide sections">
+        <a href="#phase1">Phase 1</a>
+        <a href="#files">Files</a>
+        <a href="#commands">Commands</a>
+        <a href="#run">Run the app</a>
+        <a href="#next">Next phase</a>
+      </nav>
+    </div>
+
+    <div class="hero-content">
+      <span class="eyebrow"><span aria-hidden="true">🌱</span> Your beginner's field guide</span>
+      <h1>How the NammaWorld app gets its start</h1>
+      <p class="hero-lead">A friendly guide to the Flutter project foundation: what we created, what each important file does, and how you can run it yourself.</p>
+      <p class="tagline">Little Voices. Big Discoveries.</p>
+    </div>
+
+    <div class="hero-facts" aria-label="Project facts">
+      <span>📚 Phase 1: Project Foundation</span>
+      <span>🧒 For learners aged 8–13</span>
+      <span>🖥️ Flutter Web</span>
+      <span>🪟 Windows + VS Code</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro-card" aria-labelledby="intro-title">
+      <div>
+        <h2 id="intro-title">A small start for a big idea</h2>
+        <p><strong>NammaWorld Young Explorers</strong> is a Tamil-first, voice-powered collaborative discovery platform for Indian school-going children aged 8–13. Children will explore topics, share ideas with friends, and learn with help from an AI Discovery Guide.</p>
+        <p>This guide is for you, the solo builder. It explains the starting files in simple English so the project feels understandable—not like a mystery box.</p>
+      </div>
+      <div class="quick-facts" aria-label="Project overview">
+        <div class="quick-fact"><strong>Who?</strong><span>Indian children aged 8–13</span></div>
+        <div class="quick-fact"><strong>How?</strong><span>Voice-led group discovery</span></div>
+        <div class="quick-fact"><strong>Languages?</strong><span>Tamil, Tanglish, simple English</span></div>
+        <div class="quick-fact"><strong>Built with?</strong><span>Flutter, Dart, Flutter Web</span></div>
+      </div>
+    </section>
+
+    <nav class="contents" aria-label="On this page">
+      <strong>Jump to a topic</strong>
+      <a href="#phase1">Phase 1</a>
+      <a href="#what-we-built">What we built</a>
+      <a href="#files">Important files</a>
+      <a href="#basics">Flutter basics</a>
+      <a href="#commands">Commands</a>
+      <a href="#run">Run in Chrome</a>
+      <a href="#checklist">Try it yourself</a>
+      <a href="#not-included">Not included</a>
+      <a href="#completion">Completion</a>
+      <a href="#git">Git</a>
+      <a href="#next">Phase 2</a>
+    </nav>
+
+    <section class="section-card" id="phase1">
+      <div class="section-heading">
+        <span class="section-number">01</span>
+        <div>
+          <h2>What does Phase 1 mean?</h2>
+          <p>Prepare the ground before building the house.</p>
+        </div>
+      </div>
+      <p>Phase 1 creates the <strong>Flutter project foundation</strong>. It gives us a valid project, a place for the app to start, a shared theme, a first screen, and a basic test. Think of it like setting up a clean workbench before making something useful.</p>
+      <div class="card-grid">
+        <article class="mini-card">
+          <h3>Why start here?</h3>
+          <p>Features need a reliable place to live. A clear structure helps us add screens and logic later without putting everything into one large file.</p>
+        </article>
+        <article class="mini-card">
+          <h3>What is the result?</h3>
+          <p>A small Flutter Web app that can start in Chrome, display its name, and pass a simple widget test. It is a foundation, not the finished product.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card" id="what-we-built">
+      <div class="section-heading">
+        <span class="section-number">02</span>
+        <div>
+          <h2>What we did in Phase 1</h2>
+          <p>Four small pieces make the project ready for future work.</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><span class="step-icon" aria-hidden="true">🧰</span><strong>Created the Flutter project</strong><span>Flutter generated a web-ready project structure in the existing repository.</span></li>
+        <li><span class="step-icon" aria-hidden="true">🗂️</span><strong>Grouped app code</strong><span>App setup, shared theme, and the initial screen each have their own place.</span></li>
+        <li><span class="step-icon" aria-hidden="true">🎨</span><strong>Added a theme and screen</strong><span>A Material 3 light theme uses a teal seed color. The screen currently displays the app name.</span></li>
+        <li><span class="step-icon" aria-hidden="true">🌐</span><strong>Prepared Flutter Web</strong><span>The web folder contains the browser page and app metadata used by Flutter Web.</span></li>
+      </ol>
+      <p class="note"><strong>Project creation command:</strong> The project was scaffolded with <code>flutter create --platforms web --project-name nammaworld_young_explorers .</code>. The dot at the end means “create this project in the current folder.”</p>
+      <h3 style="margin: 25px 0 8px;">The main folders</h3>
+      <pre class="tree" aria-label="Project folder tree">nammaworld-young-explorers/
+├── lib/                 App source code written in Dart
+│   ├── app/             App-level setup
+│   ├── core/theme/      Shared visual theme
+│   └── features/        Feature screens, grouped by feature
+├── test/                Automated Flutter tests
+├── web/                 Browser entry page and web metadata
+├── pubspec.yaml         Project settings and dependencies
+└── README.md            Project setup and run instructions</pre>
+    </section>
+
+    <section class="section-card" aria-labelledby="startup-title">
+      <div class="section-heading">
+        <span class="section-number">03</span>
+        <div>
+          <h2 id="startup-title">How the app starts</h2>
+          <p>Follow the path from the first Dart file to the screen in your browser.</p>
+        </div>
+      </div>
+      <div class="flow" role="img" aria-label="main.dart starts NammaWorldApp. NammaWorldApp uses AppTheme.light and opens FoundationScreen.">
+        <div class="flow-node"><code>lib/main.dart</code><span class="flow-label">Calls runApp()</span></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-node"><code>NammaWorldApp</code><span class="flow-label">Sets up the MaterialApp</span></div>
+      </div>
+      <div class="flow" style="margin-top: 12px;">
+        <div class="flow-node"><code>NammaWorldApp</code><span class="flow-label">Connects the shared pieces</span></div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-branches">
+          <div class="flow-node"><code>AppTheme.light</code><span class="flow-label">Colors and Material 3 style</span></div>
+          <div class="flow-node"><code>FoundationScreen</code><span class="flow-label">The first visible screen</span></div>
+        </div>
+      </div>
+      <p class="note">A Flutter screen is built from widgets. In this app, the screen is a <code>Scaffold</code> (a basic page layout) containing a safe area and centered text.</p>
+    </section>
+
+    <section class="section-card" id="files">
+      <div class="section-heading">
+        <span class="section-number">04</span>
+        <div>
+          <h2>Important files, in plain English</h2>
+          <p>Each file has one main job.</p>
+        </div>
+      </div>
+      <ul class="file-list">
+        <li><code>pubspec.yaml</code><span>The project’s settings sheet. It names the project, sets the Dart SDK range, lists dependencies, and enables Material icons. The app depends on Flutter and <code>material_ui</code>; tests use <code>flutter_test</code> and <code>flutter_lints</code>.</span></li>
+        <li><code>pubspec.lock</code><span>The exact package-version record created by <code>flutter pub get</code>. It helps keep package versions consistent across machines. You normally edit <code>pubspec.yaml</code>, not this generated lock file.</span></li>
+        <li><code>lib/main.dart</code><span>The Dart entry point. Its <code>main()</code> function calls <code>runApp(const NammaWorldApp())</code> to start the Flutter widget tree.</span></li>
+        <li><code>lib/app/nammaworld_app.dart</code><span>Defines <code>NammaWorldApp</code>, the root app widget. It sets the browser app title, applies the theme, hides the debug banner, and opens <code>FoundationScreen</code>.</span></li>
+        <li><code>lib/core/theme/app_theme.dart</code><span>Holds the shared light theme. It enables Material 3, creates a teal-based color scheme, and sets a soft light background color.</span></li>
+        <li><code>lib/features/foundation/presentation/foundation_screen.dart</code><span>Builds the first simple screen: a safe, centered page showing “NammaWorld Young Explorers.” It is not the welcome experience yet.</span></li>
+        <li><code>test/widget_test.dart</code><span>Contains one widget test. It builds <code>NammaWorldApp</code> and checks that the app name appears and a <code>MaterialApp</code> exists.</span></li>
+        <li><code>web/index.html</code><span>The browser’s starting HTML page. It sets the page title and description, then loads Flutter’s generated <code>flutter_bootstrap.js</code> to start the web app.</span></li>
+        <li><code>README.md</code><span>Project notes for developers. It explains the current foundation, how to run it in Chrome, and the main folders.</span></li>
+      </ul>
+      <p class="note"><strong>Why <code>material_ui</code>?</strong> The project uses it for Material widgets such as <code>MaterialApp</code> and <code>Scaffold</code>. It is the only direct package dependency beyond the Flutter SDK; no service keys are needed.</p>
+    </section>
+
+    <section class="section-card" id="basics">
+      <div class="section-heading">
+        <span class="section-number">05</span>
+        <div>
+          <h2>Flutter and Dart basics</h2>
+          <p>A few ideas make the file connections easier to understand.</p>
+        </div>
+      </div>
+      <div class="glossary">
+        <article><h3>Flutter</h3><p>A toolkit from Google for building apps. The same Flutter project can target platforms such as web, Android, and iOS when those targets are set up.</p></article>
+        <article><h3>Dart</h3><p>The programming language used to write Flutter app code. Files ending in <code>.dart</code> contain Dart.</p></article>
+        <article><h3>Widget</h3><p>A building block that describes part of the screen. Text, spacing, page layouts, and the whole app can all be widgets.</p></article>
+        <article><h3><code>lib/</code></h3><p>Short for “library.” In this project it holds the Dart source code for the app.</p></article>
+        <article><h3><code>test/</code></h3><p>Holds automated tests. Flutter can run these to check that important app behavior still works.</p></article>
+        <article><h3>Flutter Web</h3><p>Flutter’s way to compile and run a Flutter app in a web browser such as Chrome. The browser displays the app built from the Dart code.</p></article>
+      </div>
+      <h3 style="margin: 24px 0 9px;">The startup journey</h3>
+      <ol class="checklist">
+        <li>The browser opens the Flutter Web page from <code>web/index.html</code>.</li>
+        <li>Flutter’s web bootstrap loads the compiled app.</li>
+        <li>Dart starts at <code>main()</code> in <code>lib/main.dart</code>.</li>
+        <li><code>runApp()</code> displays <code>NammaWorldApp</code>.</li>
+        <li><code>NammaWorldApp</code> applies <code>AppTheme.light</code> and shows <code>FoundationScreen</code>.</li>
+      </ol>
+    </section>
+
+    <section class="section-card" id="commands">
+      <div class="section-heading">
+        <span class="section-number">06</span>
+        <div>
+          <h2>Commands we used</h2>
+          <p>Run these from the project folder in the VS Code terminal.</p>
+        </div>
+      </div>
+      <div class="command-list">
+        <div class="command-item"><code>flutter pub get</code><p>Reads <code>pubspec.yaml</code>, downloads/resolves the needed packages, and updates <code>pubspec.lock</code>. A successful run ends with dependency resolution complete and no error.</p></div>
+        <div class="command-item"><code>flutter analyze</code><p>Checks Dart code for errors and common problems without launching the app. The reported successful result was <code>No issues found!</code>.</p></div>
+        <div class="command-item"><code>flutter test</code><p>Runs the automated tests in <code>test/</code>. The Phase 1 widget test passed; the successful output ended with <code>All tests passed!</code>.</p></div>
+        <div class="command-item"><code>flutter build web</code><p>Compiles the app into browser-ready files under <code>build/web</code>. The successful build reported <code>Built build\web</code>.</p></div>
+      </div>
+      <p class="note">These commands check different things: package setup, code quality, expected behavior, and web compilation. Passing them does not mean later product features are already built.</p>
+    </section>
+
+    <section class="section-card" id="run">
+      <div class="section-heading">
+        <span class="section-number">07</span>
+        <div>
+          <h2>Run the app in Chrome on Windows</h2>
+          <p>Use the integrated terminal in VS Code.</p>
+        </div>
+      </div>
+      <ol class="checklist">
+        <li>Open the NammaWorld repository folder in VS Code using <strong>File → Open Folder</strong>.</li>
+        <li>Open a terminal with <strong>Terminal → New Terminal</strong>. VS Code usually opens PowerShell on Windows.</li>
+        <li>Check that the terminal is at the repository root by running <code>Get-ChildItem pubspec.yaml</code>. You should see <code>pubspec.yaml</code>.</li>
+        <li>Download or confirm dependencies with:</li>
+      </ol>
+      <pre class="command-block"><code>flutter pub get</code></pre>
+      <p>When that completes, start the app in Chrome:</p>
+      <pre class="command-block"><code>flutter run -d chrome</code></pre>
+      <p>Flutter should report that it is launching <code>lib\main.dart</code> on Chrome. When it is ready, Chrome displays the app. To stop the local run, focus the VS Code terminal and press <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+      <p class="note">This foundation does not need a <code>.env</code> file, an API key, or an internet connection to an AI service. Flutter and Chrome must be installed and available.</p>
+    </section>
+
+    <section class="section-card" id="checklist">
+      <div class="section-heading">
+        <span class="section-number">08</span>
+        <div>
+          <h2>Try Phase 1 yourself</h2>
+          <p>A simple checklist to confirm the foundation starts correctly.</p>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li>Run <code>flutter run -d chrome</code> from the project root and wait for Chrome to open.</li>
+        <li>Look for the text <strong>NammaWorld Young Explorers</strong> in the page.</li>
+        <li>Check that the page has the light background and no Flutter debug banner.</li>
+        <li>Look at the browser tab; it should use the NammaWorld title set in the web page metadata.</li>
+        <li>Resize the browser window. The foundation screen is simple and should remain visible, though a full responsive welcome layout is not part of this phase.</li>
+        <li>In a second terminal session, run <code>flutter test</code> and confirm that the widget test passes.</li>
+      </ul>
+    </section>
+
+    <section class="section-card" id="not-included">
+      <div class="section-heading">
+        <span class="section-number">09</span>
+        <div>
+          <h2>What Phase 1 does not include</h2>
+          <p>These are future features, not hidden or unfinished buttons.</p>
+        </div>
+      </div>
+      <div class="card-grid">
+        <article class="mini-card"><h3>Not built yet</h3><p>Welcome experience, create/join rooms, participant management, topic selection, the AI Discovery Guide, and the discovery session.</p></article>
+        <article class="mini-card"><h3>Not connected yet</h3><p>Microphone or speech recognition, a backend, live multiplayer, or a live AI service. Phase 1 contains no such integrations.</p></article>
+        <article class="mini-card"><h3>Not included in this phase</h3><p>Docker configuration, parent features, session summaries, and safety flows. They are outside the project foundation milestone.</p></article>
+        <article class="mini-card"><h3>What you can run now</h3><p>A minimal Flutter Web app shell that renders the project name and is covered by one basic widget test.</p></article>
+      </div>
+    </section>
+
+    <section class="section-card" id="completion">
+      <div class="section-heading">
+        <span class="section-number">10</span>
+        <div>
+          <h2>Phase 1 completion summary</h2>
+          <p>Expected outcome: a valid, testable Flutter Web starting point.</p>
+        </div>
+      </div>
+      <div class="result-grid">
+        <div class="result"><span class="result-mark">✓</span><div><strong>Dependencies resolved</strong><span><code>flutter pub get</code> previously reported as passed.</span></div></div>
+        <div class="result"><span class="result-mark">✓</span><div><strong>Analysis clean</strong><span><code>flutter analyze</code> previously reported “No issues found!”.</span></div></div>
+        <div class="result"><span class="result-mark">✓</span><div><strong>Widget test passed</strong><span><code>flutter test</code> previously reported one test passed.</span></div></div>
+        <div class="result"><span class="result-mark">✓</span><div><strong>Web build completed</strong><span><code>flutter build web</code> previously reported “Built build\web”.</span></div></div>
+        <div class="result"><span class="result-mark">✓</span><div><strong>Chrome smoke check</strong><span>The earlier run served the app at a temporary local port and returned HTTP 200.</span></div></div>
+        <div class="result"><span class="result-mark">✓</span><div><strong>Phase 1 commit exists</strong><span>Previously committed as <code>5f14f58</code>; no push was made.</span></div></div>
+      </div>
+      <p class="note"><strong>Verification note:</strong> These are results reported earlier in the project session. They were not rerun while creating this guide. Creating this HTML page does not itself retest the Flutter app.</p>
+    </section>
+
+    <section class="section-card" id="git">
+      <div class="section-heading">
+        <span class="section-number">11</span>
+        <div>
+          <h2>Git: save a reviewed checkpoint</h2>
+          <p>A commit is a named snapshot of project changes.</p>
+        </div>
+      </div>
+      <p>Before a commit, you can review the files you changed and run the checks for that phase. If the work looks right, a Git commit records that reviewed state in your local repository. It makes it easier to understand progress and return to a known checkpoint.</p>
+      <div class="card-grid">
+        <article class="mini-card"><h3>Commit</h3><p>Saves selected changes in the local repository with a message describing the work.</p></article>
+        <article class="mini-card"><h3>Push</h3><p>Sends local commits to a remote repository, such as GitHub. A commit does not automatically push.</p></article>
+      </div>
+      <p class="note">The Phase 1 work was already committed as <code>5f14f58</code>. This guide does not create another commit or push anything.</p>
+    </section>
+
+    <section class="section-card" id="next">
+      <div class="section-heading">
+        <span class="section-number">12</span>
+        <div>
+          <h2>What comes next?</h2>
+          <p>Phase 2 is the Welcome Experience.</p>
+        </div>
+      </div>
+      <div class="phase-next">
+        <span class="next-icon" aria-hidden="true">🚀</span>
+        <div>
+          <h3>Phase 2: Welcome Experience</h3>
+          <p>The next phase will shape the child-friendly first screen and introduce the NammaWorld identity, topic previews, and clear paths toward creating or joining a room. This guide only introduces that next step; it does not implement it.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>NammaWorld Young Explorers</strong> · Little Voices. Big Discoveries.<br>
+    A personal learning guide for the Phase 1 Flutter Web foundation.
+  </footer>
+</body>
+</html>
