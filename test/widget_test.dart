@@ -15,10 +15,24 @@ void main() {
     expect(find.text('Space'), findsOneWidget);
     expect(find.text('Animals'), findsOneWidget);
     expect(find.text('Amazing Science'), findsOneWidget);
+    expect(find.text('Coming soon'), findsNWidgets(2));
   });
 
-  testWidgets('selecting a topic gives visible feedback', (tester) async {
+  testWidgets('Space is selectable and planned topics are unavailable', (
+    tester,
+  ) async {
     await tester.pumpWidget(const NammaWorldApp());
+    final animalsCard = find.byKey(const ValueKey('topic-animals'));
+    await tester.ensureVisible(animalsCard);
+    await tester.pumpAndSettle();
+    await tester.tap(animalsCard);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Animals selected. We will use it for your room.'),
+      findsNothing,
+    );
+
     final spaceCard = find.byKey(const ValueKey('topic-space'));
     await tester.ensureVisible(spaceCard);
     await tester.pumpAndSettle();

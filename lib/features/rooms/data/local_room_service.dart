@@ -7,7 +7,7 @@ class LocalRoomService implements RoomService {
   LocalRoomService({RoomCodeGenerator? codeGenerator})
     : _codeGenerator = codeGenerator ?? RandomRoomCodeGenerator();
 
-  static const _allowedTopics = {'Space', 'Animals', 'Amazing Science'};
+  static const _allowedTopics = {'Space'};
   static const _maximumCodeAttempts = 20;
 
   final RoomCodeGenerator _codeGenerator;

@@ -20,9 +20,9 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
 
-    await _selectTopic(tester, 'topic-animals');
+    await _selectTopic(tester, 'topic-space');
     await _openCreateForm(tester);
-    expect(find.text('Topic: Animals'), findsOneWidget);
+    expect(find.text('Topic: Space'), findsOneWidget);
 
     await tester.enterText(
       find.byKey(const ValueKey('create-nickname-field')),
@@ -33,11 +33,19 @@ void main() {
 
     expect(find.byKey(const ValueKey('room-code')), findsOneWidget);
     expect(find.text('ABC234'), findsOneWidget);
-    expect(find.text('Animals'), findsOneWidget);
+    expect(find.text('Space'), findsOneWidget);
     expect(find.text('1 of 3'), findsOneWidget);
     expect(find.text('2'), findsOneWidget);
     expect(find.text('Mina'), findsOneWidget);
     expect(find.text('Waiting for one more child to join.'), findsOneWidget);
+    expect(
+      tester
+          .widget<FilledButton>(
+            find.byKey(const ValueKey('start-discovery-button')),
+          )
+          .onPressed,
+      isNull,
+    );
     expect(find.textContaining('not shared across devices'), findsOneWidget);
   });
 
@@ -65,6 +73,37 @@ void main() {
     expect(find.text('Kavi'), findsOneWidget);
     expect(find.text('Mina'), findsOneWidget);
     expect(find.textContaining('not shared across devices'), findsOneWidget);
+  });
+
+  testWidgets('a ready Space room opens the prepared Venus discovery', (
+    tester,
+  ) async {
+    final service = _roomService();
+    await _createRoomInUi(tester, service, topicKey: 'topic-space');
+    await _returnToWelcome(tester);
+    await _openJoinForm(tester);
+    await tester.enterText(
+      find.byKey(const ValueKey('join-room-code-field')),
+      'ABC234',
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('join-nickname-field')),
+      'Mina',
+    );
+    await tester.tap(find.byKey(const ValueKey('submit-join-room')));
+    await tester.pumpAndSettle();
+
+    final startButton = find.byKey(const ValueKey('start-discovery-button'));
+    expect(tester.widget<FilledButton>(startButton).onPressed, isNotNull);
+    await tester.tap(startButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Meet your Discovery Guide'), findsOneWidget);
+    expect(find.textContaining('not live AI'), findsWidgets);
+    expect(
+      find.textContaining('No microphone or speech recognition'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Join displays friendly invalid and missing room errors', (

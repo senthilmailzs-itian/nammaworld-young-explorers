@@ -41,7 +41,8 @@ class RoomServiceException implements Exception {
   String get message {
     return switch (code) {
       RoomErrorCode.invalidTopic =>
-        'Choose one of the available discovery topics.',
+        'Space is the only room topic available right now. Other topics are '
+            'coming soon.',
       RoomErrorCode.invalidNickname =>
         'Enter a temporary nickname with 1 to 20 characters.',
       RoomErrorCode.invalidParticipantId =>

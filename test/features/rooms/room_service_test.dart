@@ -49,7 +49,7 @@ void main() {
         participantId: participantId,
       );
       final retried = service.createRoom(
-        topic: 'Animals',
+        topic: 'Space',
         nickname: 'Different draft',
         participantId: participantId,
       );
@@ -68,7 +68,7 @@ void main() {
         participantId: service.newParticipantRequestId(),
       );
       final secondRoom = service.createRoom(
-        topic: 'Animals',
+        topic: 'Space',
         nickname: 'Mina',
         participantId: service.newParticipantRequestId(),
       );
@@ -205,6 +205,22 @@ void main() {
           ),
         ),
       );
+      for (final plannedTopic in ['Animals', 'Amazing Science']) {
+        expect(
+          () => service.createRoom(
+            topic: plannedTopic,
+            nickname: 'Tara',
+            participantId: service.newParticipantRequestId(),
+          ),
+          throwsA(
+            isA<RoomServiceException>().having(
+              (error) => error.code,
+              'code',
+              RoomErrorCode.invalidTopic,
+            ),
+          ),
+        );
+      }
     });
 
     test('leaves a room and removes it when its last child leaves', () {

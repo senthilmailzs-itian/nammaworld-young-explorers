@@ -22,6 +22,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       description: 'Planets, stars, and the universe.',
       icon: Icons.rocket_launch_rounded,
       accentColor: Color(0xFF5967B2),
+      isAvailable: true,
     ),
     _TopicPreview(
       id: 'animals',
@@ -29,6 +30,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       description: 'Amazing creatures and how they live.',
       icon: Icons.pets_rounded,
       accentColor: Color(0xFFBC6C35),
+      isAvailable: false,
     ),
     _TopicPreview(
       id: 'science',
@@ -36,6 +38,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       description: 'Everyday questions and surprising ideas.',
       icon: Icons.science_rounded,
       accentColor: Color(0xFF27836A),
+      isAvailable: false,
     ),
   ];
 
@@ -93,7 +96,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                                 crossAxisCount: topicColumns,
                                 crossAxisSpacing: 12,
                                 mainAxisSpacing: 12,
-                                mainAxisExtent: topicColumns == 1 ? 122 : 150,
+                                mainAxisExtent: 150,
                               ),
                           itemBuilder: (context, index) {
                             final topic = _topics[index];
@@ -103,8 +106,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                               description: topic.description,
                               icon: topic.icon,
                               accentColor: topic.accentColor,
+                              isAvailable: topic.isAvailable,
                               isSelected: selectedTopic == topic.title,
                               onTap: () {
+                                if (!topic.isAvailable) {
+                                  return;
+                                }
                                 setState(() {
                                   _selectedTopic = topic.title;
                                 });
@@ -309,6 +316,7 @@ class _TopicPreview {
     required this.description,
     required this.icon,
     required this.accentColor,
+    required this.isAvailable,
   });
 
   final String id;
@@ -316,4 +324,5 @@ class _TopicPreview {
   final String description;
   final IconData icon;
   final Color accentColor;
+  final bool isAvailable;
 }

@@ -7,6 +7,7 @@ class TopicPreviewCard extends StatelessWidget {
     required this.description,
     required this.icon,
     required this.accentColor,
+    required this.isAvailable,
     required this.isSelected,
     required this.onTap,
   });
@@ -15,6 +16,7 @@ class TopicPreviewCard extends StatelessWidget {
   final String description;
   final IconData icon;
   final Color accentColor;
+  final bool isAvailable;
   final bool isSelected;
   final VoidCallback onTap;
 
@@ -23,9 +25,12 @@ class TopicPreviewCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Semantics(
-      button: true,
+      button: isAvailable,
+      enabled: isAvailable,
       selected: isSelected,
-      label: '$title topic preview',
+      label: isAvailable
+          ? '$title topic preview'
+          : '$title topic preview, coming soon',
       child: Material(
         color: isSelected
             ? accentColor.withValues(alpha: 0.1)
@@ -39,7 +44,7 @@ class TopicPreviewCard extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: onTap,
+          onTap: isAvailable ? onTap : null,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
             child: Row(
@@ -71,10 +76,20 @@ class TopicPreviewCard extends StatelessWidget {
                         description,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: colorScheme.onSurfaceVariant),
                       ),
+                      if (!isAvailable) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          'Coming soon',
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                color: colorScheme.tertiary,
+                                fontWeight: FontWeight.w700,
+                              ),
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -82,8 +97,14 @@ class TopicPreviewCard extends StatelessWidget {
                 Icon(
                   isSelected
                       ? Icons.check_circle_rounded
-                      : Icons.arrow_forward_rounded,
-                  color: isSelected ? accentColor : colorScheme.outline,
+                      : isAvailable
+                      ? Icons.arrow_forward_rounded
+                      : Icons.schedule_rounded,
+                  color: isSelected
+                      ? accentColor
+                      : isAvailable
+                      ? colorScheme.outline
+                      : colorScheme.tertiary,
                   size: 21,
                 ),
               ],

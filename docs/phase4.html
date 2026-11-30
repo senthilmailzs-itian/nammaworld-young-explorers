@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#126b62">
+  <meta name="description" content="A beginner-friendly guide to the Phase 4 Venus discovery experience in NammaWorld Young Explorers.">
+  <title>Phase 4 Learning Guide | NammaWorld Young Explorers</title>
+  <style>
+    :root {
+      --ink: #193733;
+      --muted: #58716c;
+      --teal: #126b62;
+      --teal-dark: #0c514b;
+      --mint: #e8f5ef;
+      --paper: #fffefa;
+      --canvas: #f3f7f3;
+      --sun: #f4c95d;
+      --blue: #eaf3fb;
+      --line: #dce8df;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 16px/1.65 "Segoe UI", Arial, sans-serif;
+    }
+
+    header {
+      padding: 48px 20px 38px;
+      background: linear-gradient(135deg, #0c514b, #168578);
+      color: white;
+    }
+
+    .hero, main, footer {
+      width: min(100% - 32px, 1040px);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: #d8f1e7;
+      font-size: .85rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 10px 0;
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      line-height: 1.12;
+    }
+
+    h2 { margin: 0 0 10px; font-size: clamp(1.35rem, 4vw, 1.8rem); }
+    h3 { margin: 22px 0 8px; font-size: 1.12rem; }
+    p { margin: 10px 0; }
+
+    .tagline {
+      color: #fff4cb;
+      font-size: 1.12rem;
+      font-weight: 750;
+    }
+
+    .hero p { max-width: 720px; margin-bottom: 0; }
+    main { padding: 22px 0 42px; }
+
+    .section {
+      margin: 18px 0;
+      padding: clamp(20px, 4vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: 0 8px 26px rgb(25 55 51 / 5%);
+    }
+
+    .lead { color: var(--muted); margin-top: 0; }
+
+    .pill-row, .grid, .flow, .file-grid, .results {
+      display: grid;
+      gap: 12px;
+    }
+
+    .pill-row { display: flex; flex-wrap: wrap; margin-top: 20px; }
+
+    .pill {
+      padding: 6px 12px;
+      border: 1px solid rgb(255 255 255 / 28%);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 10%);
+      font-size: .88rem;
+    }
+
+    .grid, .file-grid, .results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card, .node, .file, .result {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: white;
+    }
+
+    .card h3, .file h3 { margin-top: 0; }
+    .card p, .file p { color: var(--muted); margin-bottom: 0; }
+
+    .note, .warning {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--teal);
+      border-radius: 0 12px 12px 0;
+      background: var(--mint);
+    }
+
+    .warning {
+      border-left-color: var(--sun);
+      background: #fff8df;
+    }
+
+    .flow {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: stretch;
+      margin: 18px 0;
+    }
+
+    .node {
+      display: grid;
+      align-content: center;
+      min-height: 92px;
+      text-align: center;
+    }
+
+    .node strong { color: var(--teal-dark); }
+    .node span { color: var(--muted); font-size: .88rem; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { color: var(--teal-dark); }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #eef4ef;
+      color: #164b42;
+      font: .9em Consolas, "Courier New", monospace;
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 12px 0;
+      padding: 16px;
+      border-radius: 12px;
+      background: #173c38;
+      color: #f3fff7;
+      line-height: 1.6;
+    }
+
+    pre code { padding: 0; background: transparent; color: inherit; }
+    .file code { font-weight: 750; }
+    .result strong, .result span { display: block; }
+    .result span { color: var(--muted); font-size: .92rem; }
+    .pass { color: var(--teal-dark); font-weight: 800; }
+    .partial { color: #765a00; font-weight: 800; }
+
+    footer {
+      padding: 12px 0 34px;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      header { padding-top: 34px; }
+      .grid, .file-grid, .results { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      table { font-size: .92rem; }
+      th, td { padding: 9px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div class="eyebrow">NammaWorld Young Explorers · Phase 4</div>
+      <h1>Discover Venus together</h1>
+      <div class="tagline">Little Voices. Big Discoveries.</div>
+      <p>This guide explains the prepared Venus discovery journey, how its files work together, and the checks actually run.</p>
+      <div class="pill-row">
+        <span class="pill">Space · Venus only</span>
+        <span class="pill">Flutter Web</span>
+        <span class="pill">Prepared demo guide</span>
+        <span class="pill">Text responses · No microphone</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>1. What Phase 4 adds</h2>
+      <p class="lead">A local room with two or three children can start a guided, text-only Venus discovery session. The guide follows prepared content; it is not a live AI service.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Space is ready</h3>
+          <p>Choose Space, create or join a local room, and start the Venus journey when at least two children are present.</p>
+        </article>
+        <article class="card">
+          <h3>Other topics are planned</h3>
+          <p>Animals and Amazing Science remain visible on the welcome screen as Coming soon. The room service and discovery service also reject them.</p>
+        </article>
+      </div>
+      <p class="warning"><strong>Honest demo label:</strong> Participants type ideas on one running local app. There is no cross-device multiplayer, live AI, microphone, or speech recognition.</p>
+    </section>
+
+    <section class="section">
+      <h2>2. Venus facts and careful wording</h2>
+      <table>
+        <thead><tr><th>Measurement</th><th>Prepared fact</th></tr></thead>
+        <tbody>
+          <tr><td>Sidereal rotation</td><td>About 243 Earth days to rotate once relative to distant stars.</td></tr>
+          <tr><td>Orbit around the Sun</td><td>About 225 Earth days for one orbit.</td></tr>
+          <tr><td>Solar day</td><td>About 117 Earth days from one noon to the next. This is a different measurement from rotation relative to distant stars.</td></tr>
+        </tbody>
+      </table>
+      <p>Rotation means spinning around an axis. Revolution means travelling around the Sun. The guide does not say that sunrise-to-sunrise on Venus takes longer than its year.</p>
+      <p>Fact reference: <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html">NASA Goddard NSSDCA Venus Fact Sheet</a>. Values are rounded for children.</p>
+    </section>
+
+    <section class="section">
+      <h2>3. The session flow</h2>
+      <div class="flow" role="img" aria-label="The prepared Venus session begins with a welcome and fact, continues through child turns and an explanation, then ends with a group challenge and a response-based summary.">
+        <div class="node"><strong>Welcome + fact</strong><span>Choose English, Tamil, or Tanglish</span></div>
+        <div class="node"><strong>Child turns</strong><span>Opening ideas and peer responses</span></div>
+        <div class="node"><strong>Learn + check</strong><span>Rotation, revolution, and solar day</span></div>
+        <div class="node"><strong>Challenge + summary</strong><span>Record actual ideas and group choice</span></div>
+      </div>
+      <ol>
+        <li>The guide introduces itself as a prepared demo and presents the Venus fact.</li>
+        <li>The guide asks the required opening question: “Did you know Venus takes longer to rotate once relative to distant stars than to travel around the Sun? Why do you think that happens?”</li>
+        <li>Each child gets a text turn in order. The next round invites each child to respond to the previous child's idea. Only one question is shown at a time.</li>
+        <li>A short explanation distinguishes rotation, revolution, and the noon-to-noon solar day. A prepared choice check selects a gentle clarification without trying to interpret free text.</li>
+        <li>The group chooses an answer to the challenge comparing 243 days and 225 days.</li>
+        <li>The summary shows the ideas actually typed, concept-check choices, and the selected challenge answer and outcome. It does not grade children or claim to understand their writing.</li>
+      </ol>
+      <p class="note"><strong>Pause and end:</strong> Children can pause/resume or end early. Ending early opens a clearly marked partial summary.</p>
+    </section>
+
+    <section class="section">
+      <h2>4. How the code is organized</h2>
+      <p>The existing app root still shares the local room service. The waiting screen starts the new flow. Discovery content, session rules, and presentation are separate so a future topic can reuse the same structure.</p>
+      <div class="file-grid">
+        <article class="file"><h3>Content and session</h3>
+          <p><code>lib/features/discovery/models/discovery_content.dart</code><br>Localized lesson text, answer choices, and topic content.</p>
+          <p><code>lib/features/discovery/models/discovery_session.dart</code><br>Session stages, child text responses, concept choices, challenge result, and summary data.</p>
+          <p><code>lib/features/discovery/data/discovery_content_bank.dart</code><br>Prepared Venus content and its NASA fact reference. It contains no Animals or Amazing Science conversations.</p>
+          <p><code>lib/features/discovery/services/discovery_session_service.dart</code><br>Enforces Space-only sessions, the 2–3 child start rule, turn order, response validation, feedback, and summaries.</p>
+        </article>
+        <article class="file"><h3>Screens and components</h3>
+          <p><code>lib/features/discovery/presentation/discovery_session_screen.dart</code><br>Displays one script step at a time, language selection, text turns, choices, and pause/end controls.</p>
+          <p><code>lib/features/discovery/presentation/discovery_summary_screen.dart</code><br>Displays the actual session responses and challenge result.</p>
+          <p><code>lib/features/discovery/presentation/widgets/guide_prompt_card.dart</code><br>Reusable prepared-guide message and turn display.</p>
+          <p><code>lib/features/discovery/presentation/widgets/response_entry_card.dart</code><br>Text-only response entry with a length limit and friendly validation.</p>
+          <p><code>lib/features/rooms/presentation/room_waiting_screen.dart</code><br>Adds the Space discovery entry point after the room is ready.</p>
+        </article>
+        <article class="file"><h3>Topic selection and room rules</h3>
+          <p><code>lib/features/welcome/presentation/welcome_screen.dart</code><br>Keeps Space selectable and marks the other topics unavailable.</p>
+          <p><code>lib/features/welcome/presentation/widgets/topic_preview_card.dart</code><br>Displays accessible Coming soon status for unavailable cards.</p>
+          <p><code>lib/features/rooms/data/local_room_service.dart</code><br>Allows only Space room creation in this phase.</p>
+          <p><code>lib/features/rooms/services/room_service.dart</code><br>Gives a friendly error for unavailable room topics.</p>
+          <p><code>README.md</code><br>Describes Phase 4 scope and the observed web-build workaround.</p>
+        </article>
+        <article class="file"><h3>Tests and guide</h3>
+          <p><code>test/features/discovery/discovery_session_service_test.dart</code><br>Tests topic/participant guards, facts, turns, responses, correction choices, pause, challenge, and summary data.</p>
+          <p><code>test/features/discovery/discovery_flow_test.dart</code><br>Tests the complete journey, language selection, pause/end, summary, and phone/desktop viewports.</p>
+          <p><code>test/features/rooms/room_service_test.dart</code><br>Checks that Animals and Amazing Science room creation is rejected.</p>
+          <p><code>test/features/rooms/room_flow_test.dart</code> and <code>test/widget_test.dart</code><br>Cover the room start action and Coming soon topic cards.</p>
+          <p><code>docs/phase4.html</code><br>This learning guide.</p>
+        </article>
+      </div>
+      <p><strong>Unchanged:</strong> the three frozen <code>.github/</code> instruction files and the Phase 1, prerequisites, Phase 2, and Phase 3 guides.</p>
+    </section>
+
+    <section class="section">
+      <h2>5. Tests actually run</h2>
+      <div class="results">
+        <div class="result"><strong class="pass">flutter pub get — Passed</strong><span>Dependencies resolved. No new package was added; three available package updates are outside current constraints.</span></div>
+        <div class="result"><strong class="pass">flutter analyze — Passed</strong><span>Final run reported “No issues found!”.</span></div>
+        <div class="result"><strong class="pass">flutter test — Passed</strong><span>All 30 tests passed, including the existing room/welcome tests and Venus session tests.</span></div>
+        <div class="result"><strong class="partial">flutter build web — Standard output failed</strong><span>With the existing global build directory, Flutter could not delete <code>build/phase2/web/assets</code> because it could not access that directory.</span></div>
+        <div class="result"><strong class="pass">flutter build web --output — Passed</strong><span>Built to <code>build/phase4/web</code>; the generated <code>index.html</code> exists.</span></div>
+      </div>
+      <p class="warning"><strong>Build workaround:</strong> Flutter remains globally configured with <code>build-dir: build/phase2</code>. No global setting was changed. A separate output folder worked for the web build; this does not repair the original file-access problem. Build output is ignored by Git.</p>
+    </section>
+
+    <section class="section">
+      <h2>6. Browser verification instructions</h2>
+      <p>The user completed the manual Chrome walkthrough successfully. It verified child turns, peer discussion, the concept check and gentle correction, the group challenge, and a summary based on the responses and challenge choice. Widget tests also exercised desktop and phone-sized layouts. To repeat the walkthrough:</p>
+      <h3>Normal launch</h3>
+      <p>On a machine without the build-directory access issue, start from the repository root:</p>
+      <pre><code>flutter run -d chrome</code></pre>
+      <ol>
+        <li>Confirm Space can be selected and Animals/Amazing Science show Coming soon and cannot be selected.</li>
+        <li>Create a Space room with a temporary nickname. Confirm Start Venus discovery is unavailable with one child.</li>
+        <li>Return to welcome, join the same code with another temporary nickname, then start the discovery.</li>
+        <li>Choose a guide language. Follow the prompts, enter an idea for each child, and respond to a peer idea.</li>
+        <li>Choose a concept-check answer and a group challenge answer. Confirm the summary reflects the actual text and challenge choice.</li>
+        <li>Try pause/resume and end early. Confirm the partial summary is labelled.</li>
+      </ol>
+      <h3>Verified Windows OneDrive launch workaround</h3>
+      <p>On this Windows computer, a fresh build directory inside the OneDrive repository still failed with a Flutter file-access error. The successful Chrome launch used a relative build-directory path that resolves outside OneDrive. Run these commands from the repository root:</p>
+      <pre><code>flutter config --build-dir=..\..\..\..\AppData\Local\Temp\nammaworld-flutter-build
+flutter run -d chrome --web-port=8765</code></pre>
+      <p><code>flutter config --build-dir</code> is a global Flutter setting on this computer. This workaround changes where generated build files go; it does not fix the underlying filesystem issue. Restore this computer's previous setting with:</p>
+      <pre><code>flutter config --build-dir=build/phase2</code></pre>
+      <p>The separate output command below was verified for building the web app. It is a build workaround, not a Chrome launch command:</p>
+      <pre><code>$output = Join-Path (Get-Location) 'build\phase4\web'
+flutter build web --output="$output"</code></pre>
+      <p class="warning"><strong>Language note:</strong> The Venus guide strings include prepared Tamil and Tanglish. They have not had an independent native-speaker review. Interface controls remain mostly in English.</p>
+    </section>
+
+    <section class="section">
+      <h2>7. Boundaries and limitations</h2>
+      <ul>
+        <li>Only the Space–Venus discovery is implemented. Animals and Amazing Science are visible as Coming soon and are blocked in the welcome screen, room creation service, and discovery service.</li>
+        <li>The guide is deterministic prepared content, not live AI. Free-text ideas are stored only in the current screen/session and are not semantically interpreted.</li>
+        <li>All room participants use the same local app instance. There are no remote participants, server, accounts, or persistent room/session storage.</li>
+        <li>Text only: no microphone permission, speech recognition, audio recording, or spoken responses.</li>
+        <li>The summary reflects typed text and selected answers. It does not judge grammar, accent, or fluency.</li>
+        <li>The experience is a prototype and does not provide production moderation or a complete child-safety guarantee.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>8. Git safety and the next phase</h2>
+      <p>Review the exact file list and test output before staging. The Phase 1, prerequisites, Phase 2, Phase 3 documents and frozen instruction files remain unchanged. No commit, push, or staging was performed.</p>
+      <p>Phase 5 is reserved for browser voice input and speech recognition. It was not implemented in Phase 4.</p>
+    </section>
+  </main>
+
+  <footer>Phase 4 learning guide · Venus prepared demo · No external service required</footer>
+</body>
+</html>
