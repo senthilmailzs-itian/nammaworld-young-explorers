@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#126b62">
+  <meta name="description" content="A beginner-friendly guide to Phase 2 of NammaWorld Young Explorers.">
+  <title>Phase 2 Learning Guide | NammaWorld Young Explorers</title>
+  <style>
+    :root {
+      --ink: #193733;
+      --muted: #58716c;
+      --teal: #126b62;
+      --teal-dark: #0c514b;
+      --mint: #e8f5ef;
+      --paper: #fffefa;
+      --canvas: #f3f7f3;
+      --sun: #f4c95d;
+      --blue: #eaf3fb;
+      --line: #dce8df;
+      --shadow: 0 16px 42px rgba(27, 74, 64, .09);
+      font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--teal-dark);
+      text-underline-offset: .18em;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #d6a52f;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    code,
+    pre {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    code {
+      overflow-wrap: anywhere;
+    }
+
+    .hero {
+      padding: 28px max(22px, calc((100% - 1080px) / 2)) 68px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(244, 201, 93, .23) 0 7px, transparent 8px),
+        linear-gradient(130deg, #0c514b, #126b62 58%, #278c77);
+      color: #fff;
+    }
+
+    .topbar,
+    .hero-copy,
+    .hero-tags {
+      max-width: 1080px;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--sun);
+      color: var(--teal-dark);
+      font-size: 21px;
+    }
+
+    .topbar nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+
+    .topbar nav a {
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: #effaf5;
+      font-size: .84rem;
+      text-decoration: none;
+    }
+
+    .topbar nav a:hover {
+      background: rgba(255, 255, 255, .13);
+    }
+
+    .hero-copy {
+      margin-top: 56px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .09);
+      color: #f7e7aa;
+      font-size: .8rem;
+      font-weight: 750;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 16px 0 12px;
+      font-size: clamp(2.35rem, 6vw, 4.25rem);
+      letter-spacing: -.045em;
+      line-height: 1.08;
+    }
+
+    .hero-copy p {
+      max-width: 690px;
+      margin-bottom: 8px;
+      color: #e6f4ed;
+      font-size: 1.08rem;
+    }
+
+    .tagline {
+      color: #ffdf86 !important;
+      font-weight: 750;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 26px;
+    }
+
+    .hero-tags span {
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .1);
+      color: #f7fff9;
+      font-size: .87rem;
+    }
+
+    main {
+      position: relative;
+      width: min(100% - 36px, 980px);
+      margin: -27px auto 64px;
+    }
+
+    .intro,
+    .section {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+      padding: clamp(22px, 4vw, 34px);
+    }
+
+    .intro h2 {
+      margin-bottom: 8px;
+      font-size: 1.42rem;
+    }
+
+    .intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    .status-card {
+      align-self: center;
+      padding: 17px;
+      border-radius: 15px;
+      background: var(--mint);
+    }
+
+    .status-card strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--teal-dark);
+    }
+
+    .status-card span {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .contents {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 28px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--paper);
+    }
+
+    .contents strong {
+      width: 100%;
+      font-size: .9rem;
+    }
+
+    .contents a {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--mint);
+      font-size: .82rem;
+      text-decoration: none;
+    }
+
+    .section {
+      margin-top: 19px;
+      padding: clamp(22px, 4vw, 34px);
+      scroll-margin-top: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-bottom: 19px;
+    }
+
+    .number {
+      display: grid;
+      flex: 0 0 41px;
+      width: 41px;
+      height: 41px;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--mint);
+      color: var(--teal-dark);
+      font-weight: 800;
+    }
+
+    .section-head h2 {
+      margin: 0 0 3px;
+      font-size: clamp(1.3rem, 3vw, 1.68rem);
+      letter-spacing: -.02em;
+      line-height: 1.3;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .91rem;
+    }
+
+    .grid-2,
+    .grid-3,
+    .glossary,
+    .results {
+      display: grid;
+      gap: 12px;
+    }
+
+    .grid-2,
+    .glossary,
+    .results {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mini,
+    .glossary article {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .mini h3,
+    .glossary h3 {
+      margin: 0 0 5px;
+      font-size: 1rem;
+    }
+
+    .mini p,
+    .glossary p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .glossary article {
+      border: 0;
+      background: var(--blue);
+    }
+
+    .glossary h3 {
+      color: #234f70;
+    }
+
+    .glossary p {
+      color: #496476;
+    }
+
+    .note {
+      margin: 17px 0 0;
+      padding: 14px 16px;
+      border-left: 4px solid var(--sun);
+      border-radius: 0 12px 12px 0;
+      background: #fff8df;
+      color: #59491d;
+    }
+
+    .file-list,
+    .checks,
+    .steps {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .file-list li {
+      display: grid;
+      grid-template-columns: minmax(220px, .75fr) 1.25fr;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: white;
+    }
+
+    .file-list code {
+      color: var(--teal-dark);
+      font-size: .87rem;
+      font-weight: 700;
+    }
+
+    .file-list span {
+      color: var(--muted);
+      font-size: .89rem;
+    }
+
+    .diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1.2fr;
+      gap: 12px;
+      align-items: stretch;
+      margin: 15px 0;
+    }
+
+    .node {
+      display: grid;
+      min-height: 78px;
+      place-items: center;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      text-align: center;
+    }
+
+    .node code {
+      color: var(--teal-dark);
+      font-weight: 750;
+    }
+
+    .node small {
+      display: block;
+      color: var(--muted);
+    }
+
+    .arrow {
+      align-self: center;
+      color: var(--teal);
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .branch {
+      display: grid;
+      gap: 9px;
+    }
+
+    .branch .node {
+      min-height: 0;
+      padding: 10px;
+    }
+
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .steps li {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+    }
+
+    .steps strong,
+    .steps span {
+      display: block;
+    }
+
+    .steps strong {
+      margin-bottom: 4px;
+    }
+
+    .steps span {
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .code {
+      overflow-x: auto;
+      margin: 12px 0 19px;
+      padding: 15px 17px;
+      border-radius: 12px;
+      background: #173c38;
+      color: #f3fff7;
+      font-size: .86rem;
+      line-height: 1.6;
+      white-space: pre;
+    }
+
+    .command-table {
+      display: grid;
+      gap: 11px;
+    }
+
+    .command-row {
+      display: grid;
+      grid-template-columns: minmax(190px, .7fr) 1.3fr;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .command-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .command-row code {
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+
+    .command-row span {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .checks li {
+      position: relative;
+      padding-left: 31px;
+    }
+
+    .checks li::before {
+      position: absolute;
+      top: 1px;
+      left: 0;
+      display: grid;
+      width: 21px;
+      height: 21px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--mint);
+      color: var(--teal-dark);
+      content: "✓";
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    .result {
+      display: flex;
+      gap: 9px;
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--mint);
+    }
+
+    .result-mark {
+      color: var(--teal-dark);
+      font-weight: 900;
+    }
+
+    .result strong {
+      display: block;
+    }
+
+    .result span:last-child {
+      display: block;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    figure {
+      margin: 18px 0 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #f8faf7;
+    }
+
+    figure img {
+      display: block;
+      width: min(100%, 640px);
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+    }
+
+    figcaption {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: .84rem;
+      text-align: center;
+    }
+
+    .warning {
+      padding: 16px;
+      border: 1px solid #efdba2;
+      border-radius: 13px;
+      background: #fff8df;
+      color: #59491d;
+    }
+
+    .next {
+      padding: 19px;
+      border-radius: 15px;
+      background: linear-gradient(120deg, #fff7db, #fffdf5);
+    }
+
+    .next h3 {
+      margin: 0 0 5px;
+    }
+
+    .next p {
+      margin: 0;
+      color: #65562b;
+    }
+
+    footer {
+      padding: 26px 18px 36px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .87rem;
+    }
+
+    footer strong {
+      color: var(--teal-dark);
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        padding: 21px 20px 57px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .topbar nav {
+        gap: 3px;
+      }
+
+      .topbar nav a {
+        padding: 5px 7px;
+        font-size: .76rem;
+      }
+
+      .hero-copy {
+        margin-top: 40px;
+      }
+
+      .intro {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .diagram {
+        grid-template-columns: 1fr;
+      }
+
+      .arrow {
+        justify-self: center;
+        transform: rotate(90deg);
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        font-size: 15px;
+      }
+
+      .topbar {
+        flex-direction: column;
+      }
+
+      .topbar nav {
+        justify-content: flex-start;
+      }
+
+      .hero-copy {
+        margin-top: 32px;
+      }
+
+      main {
+        width: min(100% - 26px, 980px);
+      }
+
+      .grid-2,
+      .glossary,
+      .results,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .file-list li,
+      .command-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .section {
+        padding: 21px 17px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="topbar">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>NammaWorld Young Explorers</span>
+      </a>
+      <nav aria-label="Guide sections">
+        <a href="#overview">Overview</a>
+        <a href="#files">Files</a>
+        <a href="#how">How it works</a>
+        <a href="#checks">Test it</a>
+        <a href="#next">Phase 3</a>
+      </nav>
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow">Phase 2 · Welcome Experience</span>
+      <h1>A friendly first step into discovery</h1>
+      <p>This guide explains the welcome screen we built, how its buttons work, and how you can test it in Flutter.</p>
+      <p class="tagline">Little Voices. Big Discoveries.</p>
+    </div>
+    <div class="hero-tags">
+      <span>Flutter + Dart</span>
+      <span>Flutter Web</span>
+      <span>Simple English</span>
+      <span>Phase 3 room flows are placeholders</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" id="overview">
+      <div>
+        <h2>What is Phase 2?</h2>
+        <p>Phase 2 turns the small Phase 1 app shell into a child-friendly welcome experience. It introduces NammaWorld, offers Create Room and Join Room paths, and shows three discovery topics.</p>
+        <p>The goal is to make the next step clear without pretending that rooms or discovery sessions already work.</p>
+      </div>
+      <div class="status-card">
+        <strong>What the app does now</strong>
+        <span>It displays the welcome screen, lets you preview a topic, and opens an honest Phase 3 placeholder for either room action.</span>
+      </div>
+    </section>
+
+    <nav class="contents" aria-label="On this page">
+      <strong>Jump to a section</strong>
+      <a href="#look">Screen</a>
+      <a href="#features">Features</a>
+      <a href="#files">Files</a>
+      <a href="#how">Connections</a>
+      <a href="#concepts">Flutter basics</a>
+      <a href="#commands">Commands</a>
+      <a href="#checks">Manual checks</a>
+      <a href="#results">Test results</a>
+      <a href="#limits">Limits</a>
+      <a href="#git">Git</a>
+      <a href="#next">Phase 3</a>
+    </nav>
+
+    <section class="section" id="look">
+      <div class="section-head">
+        <span class="number">01</span>
+        <div>
+          <h2>What the welcome screen looks like</h2>
+          <p>Warm, simple, and designed to make the choices easy to find.</p>
+        </div>
+      </div>
+      <p>The screen shows the NammaWorld name, the tagline, a short invitation to explore with friends, two large room-action buttons, and three topic cards. Teal comes from the existing project theme. Topic icons and accent colors help Space, Animals, and Amazing Science look different.</p>
+      <figure>
+        <img src="data:image/jpeg;base64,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UUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABSr94UlKv3hQBIAMDjtS4HoKKKADA9BRgegoooAMD0FGB6CiigAwPQUYHoKKKADA9BRgegoooAMD0FGB6CiigAwPQUYHoKKKADA9BRgegoooAMD0FGB6CiigAwPQUYHoKKKADA9BRgegoooAMD0FGB6CiigAwPQUYHoKKKADA9BRgegoooAMD0FGB6CiigAwPQUYHoKKKADA9BRgegoooAMD0FGB6CiigAwPQUYHoKKKADA9BRgegoooAMD0FGB6CiigAwPQUYHoKKKADA9BRgegoooAMD0FGB6CiigAwPQUYHoKKKADA9BRgegoooAMD0FGB6CiigAwPQUYHoKKKADA9BRgegoooAMD0FGB6CiigAwPQUYHoKKKADA9BRgegoooAMD0FGB6CiigAwPQUYHoKKKADA9BRgegoooAMD0FGB6CiigAwPQUYHoKKKADA9BRgegoooAMD0FGB6CiigAwPQUYHoKKKAP/2Q==" alt="Actual desktop screenshot of the NammaWorld welcome screen, captured from the Phase 2 Flutter Web build in Chrome.">
+        <figcaption>Actual desktop browser capture of the built Phase 2 app (1280 × 900 viewport), reduced in size for this guide. This is not a mockup.</figcaption>
+      </figure>
+      <p class="note">The first interface uses simple English. It shows Tamil, Tanglish, and English as supported product languages, but translation and language switching are not implemented in this phase.</p>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <span class="number">02</span>
+        <div>
+          <h2>What was implemented</h2>
+          <p>Working navigation and previews, with clear boundaries.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="mini"><h3>Welcome and branding</h3><p>The page displays NammaWorld Young Explorers and “Little Voices. Big Discoveries.” with a short, child-friendly explanation.</p></article>
+        <article class="mini"><h3>Create Room</h3><p>Opens a placeholder titled “Create a room.” It explains that room creation and room codes are planned for Phase 3. It does not create a room.</p></article>
+        <article class="mini"><h3>Join Room</h3><p>Opens a different placeholder titled “Join a room.” It explains that room codes and nickname entry are planned for Phase 3. It does not join or validate a room.</p></article>
+        <article class="mini"><h3>Topic previews</h3><p>Space, Animals, and Amazing Science have an icon and short description. Selecting a card highlights it and displays a message; it does not start a lesson.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="files">
+      <div class="section-head">
+        <span class="number">03</span>
+        <div>
+          <h2>Files changed and created</h2>
+          <p>Phase 1 files and both existing guides were kept.</p>
+        </div>
+      </div>
+      <h3>Modified existing files</h3>
+      <ul class="file-list">
+        <li><code>lib/app/nammaworld_app.dart</code><span>Changes the MaterialApp’s home from the Phase 1 foundation screen to the new WelcomeScreen.</span></li>
+        <li><code>test/widget_test.dart</code><span>Replaces the single foundation smoke test with five focused tests for the welcome screen, actions, back navigation, topic selection, and two viewport sizes.</span></li>
+        <li><code>web/index.html</code><span>Enables the viewport meta tag. This tells a mobile browser to use the device width instead of a wide desktop layout, preventing the page from being clipped.</span></li>
+      </ul>
+      <h3 style="margin-top:22px;">New Flutter files</h3>
+      <ul class="file-list">
+        <li><code>lib/features/welcome/presentation/welcome_screen.dart</code><span>Builds the welcome page, responsive layout, action buttons, topic list, and selected-topic feedback.</span></li>
+        <li><code>lib/features/welcome/presentation/room_entry_placeholder_screen.dart</code><span>Defines the shared placeholder screen and RoomEntryAction. The action determines the title, icon, and explanation, so Create and Join read differently.</span></li>
+        <li><code>lib/features/welcome/presentation/widgets/topic_preview_card.dart</code><span>A reusable, tappable card that shows one topic and its selected state.</span></li>
+      </ul>
+      <h3 style="margin-top:22px;">New learning guide</h3>
+      <ul class="file-list">
+        <li><code>docs/phase2.html</code><span>This standalone guide. It uses internal CSS and includes an actual desktop screenshot captured from the built app.</span></li>
+      </ul>
+      <p class="note">The existing Phase 1 <code>FoundationScreen</code>, <code>main.dart</code>, and shared theme remain in place. The app now opens the WelcomeScreen instead. <code>docs/phase1.html</code>, <code>docs/prerequisites.html</code>, and all three frozen <code>.github/</code> files were not changed.</p>
+    </section>
+
+    <section class="section" id="how">
+      <div class="section-head">
+        <span class="number">04</span>
+        <div>
+          <h2>How the pieces connect</h2>
+          <p>Follow the arrows to see how Flutter reaches the welcome page.</p>
+        </div>
+      </div>
+      <div class="diagram" role="img" aria-label="main.dart starts NammaWorldApp, which applies AppTheme.light and displays WelcomeScreen.">
+        <div class="node"><code>lib/main.dart</code><small>Calls runApp()</small></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="node"><code>NammaWorldApp</code><small>App-level setup in MaterialApp</small></div>
+      </div>
+      <div class="diagram">
+        <div class="node"><code>NammaWorldApp</code><small>Connects the app settings</small></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="branch">
+          <div class="node"><code>AppTheme.light</code><small>Existing colors and Material 3 defaults</small></div>
+          <div class="node"><code>WelcomeScreen</code><small>New home page for Phase 2</small></div>
+        </div>
+      </div>
+      <h3 style="margin-top:26px;">Create and Join navigation</h3>
+      <div class="diagram" role="img" aria-label="WelcomeScreen Create Room or Join Room button pushes the shared placeholder screen with an action value; Back pops to the welcome screen.">
+        <div class="node"><code>WelcomeScreen</code><small>Tap Create or Join</small></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="branch">
+          <div class="node"><code>RoomEntryAction.create</code><small>“Create a room” message</small></div>
+          <div class="node"><code>RoomEntryAction.join</code><small>“Join a room” message</small></div>
+          <div class="node"><code>Back</code><small>Navigator.pop() returns home</small></div>
+        </div>
+      </div>
+      <p class="note">The buttons use Flutter’s Navigator to open a new page. The shared placeholder receives a small action value, so it can show different copy without duplicating an entire screen.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="number">05</span>
+        <div>
+          <h2>What happens in each action?</h2>
+          <p>Both buttons work, but neither creates or joins a real room.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="mini">
+          <h3>Create Room</h3>
+          <p>The welcome button pushes <code>RoomEntryPlaceholderScreen(action: RoomEntryAction.create)</code>. The screen title is “Create a room.” It says room creation is planned for Phase 3 and confirms no room or code is created now.</p>
+        </article>
+        <article class="mini">
+          <h3>Join Room</h3>
+          <p>The welcome button passes <code>RoomEntryAction.join</code> to the same screen. The title is “Join a room.” Its explanation mentions room-code checks and nickname entry as future work. Nothing is joined now.</p>
+        </article>
+      </div>
+      <p>Each placeholder has a Back arrow in the app bar and a “Back to welcome” button. Both call <code>Navigator.pop()</code>, so there is a clear way home.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="number">06</span>
+        <div>
+          <h2>How the topic previews work</h2>
+          <p>They are clickable previews, not discovery sessions.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="mini"><h3>🚀 Space</h3><p>“Planets, stars, and the universe.”</p></article>
+        <article class="mini"><h3>🐾 Animals</h3><p>“Amazing creatures and how they live.”</p></article>
+        <article class="mini"><h3>🧪 Amazing Science</h3><p>“Everyday questions and surprising ideas.”</p></article>
+      </div>
+      <p style="margin-top:16px;">The welcome screen stores the selected topic in local widget state with <code>setState()</code>. The selected card gets a stronger border and a check icon. A short status message appears. The choice is not saved and does not open a lesson.</p>
+    </section>
+
+    <section class="section" id="concepts">
+      <div class="section-head">
+        <span class="number">07</span>
+        <div>
+          <h2>Flutter ideas used in Phase 2</h2>
+          <p>Small building blocks, explained simply.</p>
+        </div>
+      </div>
+      <div class="glossary">
+        <article><h3>Widget</h3><p>A piece of the interface. Buttons, text, cards, and screens are all widgets.</p></article>
+        <article><h3>StatefulWidget</h3><p>A widget that can remember a small changing value. WelcomeScreen remembers which topic is selected.</p></article>
+        <article><h3>setState()</h3><p>Tells Flutter that a value changed and the screen should redraw. Here it updates the selected topic.</p></article>
+        <article><h3>Navigator</h3><p>Flutter’s simple page navigation helper. <code>push</code> opens the placeholder; <code>pop</code> goes back.</p></article>
+        <article><h3>LayoutBuilder</h3><p>Lets the screen choose a layout based on the width it has. The topic grid uses one, two, or three columns.</p></article>
+        <article><h3>Semantics</h3><p>Extra meaning for assistive technology. Topic cards announce that they are selectable and whether they are selected.</p></article>
+      </div>
+      <p class="note">No translation package, backend, room service, AI service, or new dependency was added in this phase.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="number">08</span>
+        <div>
+          <h2>Important code, in a small example</h2>
+          <p>This is the real connection used by the app.</p>
+        </div>
+      </div>
+      <p>In <code>nammaworld_app.dart</code>, the root MaterialApp chooses the new welcome screen:</p>
+      <pre class="code"><code>return MaterialApp(
+  title: 'NammaWorld Young Explorers',
+  theme: AppTheme.light,
+  debugShowCheckedModeBanner: false,
+  home: const WelcomeScreen(),
+);</code></pre>
+      <p>When a child taps a room action, the welcome screen opens the shared placeholder and passes which action they chose:</p>
+      <pre class="code"><code>Navigator.of(context).push(
+  MaterialPageRoute&lt;void&gt;(
+    builder: (context) =&gt;
+        RoomEntryPlaceholderScreen(action: action),
+  ),
+);</code></pre>
+      <p>The placeholder uses that action to select its own title, icon, and explanation. The Back controls call <code>Navigator.of(context).pop()</code>.</p>
+    </section>
+
+    <section class="section" id="commands">
+      <div class="section-head">
+        <span class="number">09</span>
+        <div>
+          <h2>Commands used and their results</h2>
+          <p>Results below are from this Phase 2 work.</p>
+        </div>
+      </div>
+      <div class="command-table">
+        <div class="command-row"><code>flutter pub get</code><span>Passed. Dependencies resolved. No new package was added.</span></div>
+        <div class="command-row"><code>flutter analyze</code><span>Passed. Final run reported “No issues found!”.</span></div>
+        <div class="command-row"><code>flutter test</code><span>Passed. All five widget tests passed.</span></div>
+        <div class="command-row"><code>flutter build web</code><span>The first attempt failed while Flutter was cleaning existing build output. After changing Flutter's build directory, this command passed and generated the app in <code>build/phase2/web</code>.</span></div>
+        <div class="command-row"><code>flutter build web --output &lt;fresh absolute path&gt;</code><span>Passed using a fresh output directory under <code>build\phase2-web-responsive</code>. Flutter reported “Built build\phase2-web-responsive”.</span></div>
+        <div class="command-row"><code>flutter config --build-dir=build/phase2</code><span>Applied the actual workaround: Flutter now writes build output to a separate directory for each project on this computer.</span></div>
+        <div class="command-row"><code>flutter run -d chrome --web-port=8765</code><span>Initially failed during build cleanup. After the setting above, it launched successfully and the app returned HTTP 200.</span></div>
+        <div class="command-row"><code>python -m http.server 8766 ...</code><span>Served the successful web build locally. The page and Flutter bootstrap returned HTTP 200. Chrome headless rendered the actual desktop app.</span></div>
+      </div>
+      <h3>Windows build-cleanup troubleshooting timeline</h3>
+      <p>The following permission and environment checks were troubleshooting attempts. They did <strong>not</strong> resolve Flutter's cleanup error.</p>
+      <ol>
+        <li>Flutter initially failed while cleaning existing generated output, including <code>build\web\assets</code> during a web build and <code>build\flutter_assets</code> during a Chrome run.</li>
+        <li>OneDrive and Chrome were checked as possible contributors. These checks did not resolve the cleanup error.</li>
+        <li>An inherited <code>Everyone Deny (DC)</code> permission entry was found on the <code>build</code> directory.</li>
+        <li>Inheritance was disabled on <code>build</code>.</li>
+        <li>The <code>Everyone Deny (DC)</code> entry was removed.</li>
+        <li>The permissions under <code>build\flutter_assets</code> were checked, and no Deny entries remained there.</li>
+        <li>Flutter was tried again but still failed during cleanup. The permission changes did not fix the error.</li>
+      </ol>
+      <p class="note">A temporary write/delete test was also part of the investigation. Its result is not recorded here, so no pass/fail outcome is claimed.</p>
+      <h3>The workaround that succeeded</h3>
+      <p>After those troubleshooting attempts, Flutter was configured to use <code>build/phase2</code> instead of the default build output location. This puts generated output in a separate directory, so Flutter no longer needs to clean the existing problematic output location. It is a workaround only; it does not repair the underlying filesystem or permission issue.</p>
+      <ol start="8">
+        <li>Set Flutter's build directory with <code>flutter config --build-dir=build/phase2</code>. This is a global Flutter configuration setting on this computer.</li>
+        <li><code>flutter run -d chrome --web-port=8765</code> launched successfully and returned HTTP 200. <code>flutter build web</code> also succeeded, generating the web app in <code>build/phase2/web</code>.</li>
+        <li>To restore Flutter's default build directory, run <code>flutter config --build-dir=""</code>. Restoring the default may bring back the original cleanup problem.</li>
+      </ol>
+      <pre class="code"><code>flutter config --build-dir=build/phase2
+flutter run -d chrome --web-port=8765
+flutter build web</code></pre>
+      <p>This configuration is global, not project-specific or application code. Because the configured path is relative, each Flutter project uses its own <code>build/phase2</code> folder. The generated output remains ignored by Git through the repository's <code>/build/</code> ignore rule.</p>
+      <p class="warning"><strong>Important:</strong> The ACL changes were investigated but did not solve Flutter's cleanup failure. The separate build directory is the successful workaround; it does not prove or repair the original filesystem problem.</p>
+      <pre class="code"><code>flutter pub get
+flutter analyze
+flutter test
+flutter build web</code></pre>
+      <p>The earlier <code>--output</code> command is also recorded above as a successful temporary build route. The configured <code>build/phase2</code> directory is now the repeatable workaround for both web builds and Chrome runs.</p>
+    </section>
+
+    <section class="section" id="checks">
+      <div class="section-head">
+        <span class="number">10</span>
+        <div>
+          <h2>Test the welcome experience yourself</h2>
+          <p>Use a normal, writable project folder and Google Chrome.</p>
+        </div>
+      </div>
+      <ol class="checks">
+        <li>Open the repository folder in VS Code, then choose <strong>Terminal → New Terminal</strong>.</li>
+        <li>Confirm the terminal is at the project root by running <code>Get-ChildItem pubspec.yaml</code>.</li>
+        <li>Run <code>flutter pub get</code>, then <code>flutter run -d chrome</code>.</li>
+        <li>Check the name, tagline, introduction, Create Room and Join Room actions, and all three topic cards.</li>
+        <li>Tap Create Room. Confirm its title and Phase 3 explanation are shown. Use the Back arrow and confirm the welcome screen returns.</li>
+        <li>Repeat for Join Room. Confirm its explanation is different, then use “Back to welcome”.</li>
+        <li>Tap each topic. Look for its selected border/check and the message that discovery sessions come later.</li>
+        <li>To inspect a narrow screen, resize Chrome or open DevTools with <kbd>F12</kbd> and choose the device toolbar. Try a width around 390 pixels.</li>
+        <li>When done, focus the VS Code terminal and press <kbd>Ctrl</kbd> + <kbd>C</kbd>.</li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="number">11</span>
+        <div>
+          <h2>Expected results</h2>
+          <p>What should happen when the foundation is working.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="mini"><h3>On the welcome screen</h3><p>Brand and tagline are readable, two large actions are easy to find, and each topic has its own icon and short description.</p></article>
+        <article class="mini"><h3>On the placeholder screens</h3><p>Create and Join have different titles and explanations. Each has a Back action that returns to the welcome screen.</p></article>
+        <article class="mini"><h3>On a narrow screen</h3><p>The active viewport meta lets Flutter use the browser’s actual width. Actions stack and topic cards use one column below 520 logical pixels.</p></article>
+        <article class="mini"><h3>In tests</h3><p>The tests build the screen at 1280 × 900 and 390 × 844 logical pixels and check for layout exceptions.</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="number">12</span>
+        <div>
+          <h2>Responsive layout checks</h2>
+          <p>Both widget-size tests and real browser checks matter.</p>
+        </div>
+      </div>
+      <p>The welcome screen uses <code>LayoutBuilder</code>: topic cards use one column below 520 pixels, two columns from 520 to under 850 pixels, and three columns at 850 pixels and wider. The action buttons stack when the screen is under 680 pixels. The active viewport meta in <code>web/index.html</code> makes those widths meaningful on mobile browsers.</p>
+      <p>The automated widget test passed at 1280 × 900 and 390 × 844 and detected no Flutter layout exception. The built app was visually captured in desktop Chrome. A reliable mobile browser screenshot was not available in this run; the first screenshot attempt exposed the missing viewport setting, which was fixed, but later narrow headless captures were blank. Therefore, mobile appearance is widget-tested but not confirmed by a successful visual browser capture.</p>
+    </section>
+
+    <section class="section" id="results">
+      <div class="section-head">
+        <span class="number">13</span>
+        <div>
+          <h2>Automated checks actually run</h2>
+          <p>These are the final results—not guesses.</p>
+        </div>
+      </div>
+      <div class="results">
+        <div class="result"><span class="result-mark">✓</span><div><strong>flutter pub get</strong><span>Passed; dependencies resolved.</span></div></div>
+        <div class="result"><span class="result-mark">✓</span><div><strong>flutter analyze</strong><span>Passed; no issues found.</span></div></div>
+        <div class="result"><span class="result-mark">✓</span><div><strong>flutter test</strong><span>Passed; five tests passed.</span></div></div>
+        <div class="result"><span class="result-mark">✓</span><div><strong>Web compilation</strong><span>Passed after configuring the build directory; output was generated in <code>build/phase2/web</code>.</span></div></div>
+        <div class="result"><span class="result-mark">✓</span><div><strong>Chrome run smoke check</strong><span><code>flutter run -d chrome --web-port=8765</code> launched successfully after the configuration; HTTP 200 was verified.</span></div></div>
+        <div class="result"><span class="result-mark">!</span><div><strong>Original filesystem issue</strong><span>Existing default build output could not be cleaned. The alternate directory avoids it but does not repair the underlying filesystem issue.</span></div></div>
+      </div>
+      <p class="note">The five tests check the welcome content, Create placeholder and Back, Join placeholder and Back, topic selection, and layout at desktop and narrow mobile sizes.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="number">14</span>
+        <div>
+          <h2>Common errors and simple fixes</h2>
+          <p>Start with the exact message and work through the likely cause.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="mini"><h3>“flutter is not recognized”</h3><p>Flutter may not be on Windows PATH. Open a new VS Code terminal, check <code>flutter --version</code>, and confirm Flutter’s <code>bin</code> folder is on PATH.</p></article>
+        <article class="mini"><h3>Chrome is not listed</h3><p>Check <code>flutter devices</code> and <code>flutter doctor -v</code>. Install Chrome or fix the browser setup, then restart VS Code.</p></article>
+        <article class="mini"><h3>Flutter cannot delete build files</h3><p>Review the Windows build-cleanup timeline above. In this session, OneDrive/Chrome checks and ACL changes did not fix the error; the successful workaround was <code>flutter config --build-dir=build/phase2</code>. Do not delete unknown project files to work around an access error.</p></article>
+        <article class="mini"><h3>Something overflows on a small screen</h3><p>Check that <code>web/index.html</code> contains the active viewport meta. The home page is scrollable and changes columns based on available width.</p></article>
+        <article class="mini"><h3>A topic card only highlights</h3><p>That is expected in Phase 2. Selecting a preview does not open a discovery session yet.</p></article>
+        <article class="mini"><h3>Create or Join does not make a room</h3><p>That is also expected. Both actions are honest placeholders until Phase 3.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="limits">
+      <div class="section-head">
+        <span class="number">15</span>
+        <div>
+          <h2>What Phase 2 does not implement</h2>
+          <p>These are planned later, not hidden capabilities.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="mini"><h3>No real rooms</h3><p>No room codes, joining, nicknames, participants, or multiplayer connection.</p></article>
+        <article class="mini"><h3>No discovery session</h3><p>No topic lesson, AI Discovery Guide, prepared conversation, or challenge.</p></article>
+        <article class="mini"><h3>No voice or backend</h3><p>No microphone, speech recognition, database, external API, or live AI.</p></article>
+        <article class="mini"><h3>No localization switch</h3><p>The interface is in simple English. Tamil and Tanglish localization is future work.</p></article>
+      </div>
+      <p class="note">This phase adds no new package, backend, database, API key, or Docker setup.</p>
+    </section>
+
+    <section class="section" id="git">
+      <div class="section-head">
+        <span class="number">16</span>
+        <div>
+          <h2>Git: review before you commit</h2>
+          <p>A commit is a saved checkpoint in your local repository.</p>
+        </div>
+      </div>
+      <p>First review what changed and make sure the checks pass. These commands inspect changes; they do not commit or push:</p>
+      <pre class="code"><code>git status --short
+git diff --check
+git diff</code></pre>
+      <p>After you review a phase and approve the checkpoint, you can stage only the intended files and create a commit. A commit saves changes locally. A push sends commits to GitHub. <strong>No commit or push was made for Phase 2.</strong> Do not stage unrelated work.</p>
+    </section>
+
+    <section class="section" id="next">
+      <div class="section-head">
+        <span class="number">17</span>
+        <div>
+          <h2>What happens in Phase 3?</h2>
+          <p>Room management comes next, after your review.</p>
+        </div>
+      </div>
+      <div class="next">
+        <h3>Discovery rooms</h3>
+        <p>Phase 3 is expected to add local demo room codes, temporary nicknames, two or three child slots, one separate AI Guide identity, participant and turn indicators, and pause/end controls. The Phase 2 buttons are ready to lead into that future flow, but none of those room features are active now.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="number">18</span>
+        <div>
+          <h2>Earlier learning guides</h2>
+          <p>These documents were kept unchanged.</p>
+        </div>
+      </div>
+      <p>Continue with the <a href="phase1.html">Phase 1 foundation guide</a> or the <a href="prerequisites.html">prerequisites guide</a> if you want to review the earlier setup material.</p>
+    </section>
+  </main>
+
+  <footer>
+    <strong>NammaWorld Young Explorers</strong> · Little Voices. Big Discoveries.<br>
+    Phase 2 learning guide · No external libraries or services required.
+  </footer>
+</body>
+</html>

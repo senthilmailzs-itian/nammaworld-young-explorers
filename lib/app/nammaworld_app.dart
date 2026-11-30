@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_theme.dart';
-import '../features/foundation/presentation/foundation_screen.dart';
+import '../features/welcome/presentation/welcome_screen.dart';
 
 class NammaWorldApp extends StatelessWidget {
   const NammaWorldApp({super.key});
@@ -12,7 +12,7 @@ class NammaWorldApp extends StatelessWidget {
       title: 'NammaWorld Young Explorers',
       theme: AppTheme.light,
       debugShowCheckedModeBanner: false,
-      home: const FoundationScreen(),
+      home: const WelcomeScreen(),
     );
   }
 }
