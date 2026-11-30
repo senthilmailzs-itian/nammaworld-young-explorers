@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../rooms/presentation/create_room_screen.dart';
 import '../../rooms/presentation/join_room_screen.dart';
 import '../../rooms/services/room_service.dart';
+import '../../parent_corner/presentation/parent_corner_preview_screen.dart';
 import 'widgets/topic_preview_card.dart';
 
 class WelcomeScreen extends StatefulWidget {
@@ -142,6 +143,16 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           'A friendly place to get curious, together.',
                           textAlign: TextAlign.center,
                           style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        const SizedBox(height: 12),
+                        OutlinedButton.icon(
+                          key: const ValueKey('parent-corner-button'),
+                          onPressed: _openParentCorner,
+                          icon: const Icon(Icons.family_restroom_rounded),
+                          label: const Text('Parent Corner'),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(220, 48),
+                          ),
                         ),
                       ],
                     ),
@@ -304,6 +315,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (context) => JoinRoomScreen(roomService: widget.roomService),
+      ),
+    );
+  }
+
+  void _openParentCorner() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => const ParentCornerPreviewScreen(),
       ),
     );
   }

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#126b62">
+  <meta name="description" content="A beginner-friendly guide to the Phase 7 Parent Corner preview in NammaWorld Young Explorers.">
+  <title>Phase 7 Learning Guide | NammaWorld Young Explorers</title>
+  <style>
+    :root {
+      --ink: #193733;
+      --muted: #58716c;
+      --teal: #126b62;
+      --teal-dark: #0c514b;
+      --mint: #e8f5ef;
+      --paper: #fffefa;
+      --canvas: #f3f7f3;
+      --sun: #f4c95d;
+      --line: #dce8df;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 16px/1.65 "Segoe UI", Arial, sans-serif;
+    }
+
+    header {
+      padding: 48px 20px 38px;
+      background: linear-gradient(135deg, #0c514b, #168578);
+      color: white;
+    }
+
+    .hero, main, footer {
+      width: min(100% - 32px, 1040px);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: #d8f1e7;
+      font-size: .85rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 10px 0;
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      line-height: 1.12;
+    }
+
+    h2 { margin: 0 0 10px; font-size: clamp(1.35rem, 4vw, 1.8rem); }
+    h3 { margin: 22px 0 8px; font-size: 1.12rem; }
+    p { margin: 10px 0; }
+
+    .tagline {
+      color: #fff4cb;
+      font-size: 1.12rem;
+      font-weight: 750;
+    }
+
+    .hero p { max-width: 720px; margin-bottom: 0; }
+    main { padding: 22px 0 42px; }
+
+    .section {
+      margin: 18px 0;
+      padding: clamp(20px, 4vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: 0 8px 26px rgb(25 55 51 / 5%);
+    }
+
+    .lead { color: var(--muted); margin-top: 0; }
+    .pill-row, .grid, .flow, .file-grid, .results {
+      display: grid;
+      gap: 12px;
+    }
+
+    .pill-row { display: flex; flex-wrap: wrap; margin-top: 20px; }
+
+    .pill {
+      padding: 6px 12px;
+      border: 1px solid rgb(255 255 255 / 28%);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 10%);
+      font-size: .88rem;
+    }
+
+    .grid, .file-grid, .results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card, .node, .file, .result {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: white;
+    }
+
+    .card h3, .file h3 { margin-top: 0; }
+    .card p, .file p { color: var(--muted); margin-bottom: 0; }
+
+    .note, .warning {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--teal);
+      border-radius: 0 12px 12px 0;
+      background: var(--mint);
+    }
+
+    .warning {
+      border-left-color: var(--sun);
+      background: #fff8df;
+    }
+
+    .flow {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: stretch;
+      margin: 18px 0;
+    }
+
+    .node {
+      display: grid;
+      align-content: center;
+      min-height: 104px;
+      text-align: center;
+    }
+
+    .node strong { color: var(--teal-dark); }
+    .node span { color: var(--muted); font-size: .88rem; }
+    pre {
+      overflow-x: auto;
+      padding: 16px;
+      border-radius: 14px;
+      background: #183b37;
+      color: #f5fff9;
+      font: .9rem/1.6 Consolas, monospace;
+    }
+
+    code { font-family: Consolas, monospace; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: var(--mint); }
+    .pass { color: #126b42; }
+    .partial { color: #805500; }
+    .result strong, .result span { display: block; }
+    .result span { margin-top: 6px; color: var(--muted); }
+    footer { padding: 4px 0 28px; color: var(--muted); text-align: center; }
+
+    @media (max-width: 700px) {
+      .grid, .file-grid, .results { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      th, td { padding: 8px 6px; }
+    }
+
+    @media (max-width: 420px) {
+      .flow { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div class="eyebrow">NammaWorld Young Explorers · Phase 7</div>
+      <h1>A preview for parents and caregivers</h1>
+      <p class="tagline">Little Voices. Big Discoveries.</p>
+      <p>Parent Corner is a small, honest preview of future family support. It does not contain accounts, a learning dashboard, or working parental controls.</p>
+      <div class="pill-row" aria-label="Preview status">
+        <span class="pill">UNDER PROGRESS</span>
+        <span class="pill">Informational only</span>
+        <span class="pill">No child activity data</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>1. What Phase 7 adds</h2>
+      <p class="lead">A Parent Corner link on Welcome opens a responsive preview screen. The four cards explain what exists today and what is only planned.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>A clear way in and back</h3>
+          <p>Open Parent Corner from the bottom of Welcome. Use the normal page back button to return without leaving the app.</p>
+        </article>
+        <article class="card">
+          <h3>A preview, not a parent service</h3>
+          <p>Every card is informational and marked COMING SOON. There are no forms, dashboard values, sample histories, or active parent settings.</p>
+        </article>
+      </div>
+      <p class="warning"><strong>Important:</strong> “UNDER PROGRESS” describes this preview. It does not mean monitoring or parent controls are active.</p>
+    </section>
+
+    <section class="section">
+      <h2>2. The four preview cards</h2>
+      <div class="file-grid">
+        <article class="file">
+          <h3>Child Safety — COMING SOON</h3>
+          <p>The card describes only existing demo basics: temporary nicknames, rooms for two or three children, and pause/end-session controls. It also says these do not provide complete safety monitoring. Expanded parent safety guidance is not available.</p>
+        </article>
+        <article class="file">
+          <h3>Learning Journey — COMING SOON</h3>
+          <p>A parent-facing progress overview is planned. The preview shows no child activity, progress values, or learning history.</p>
+        </article>
+        <article class="file">
+          <h3>Parent Resources — COMING SOON</h3>
+          <p>Parent learning tips and resources are planned. There is no working resource library in this demo.</p>
+        </article>
+        <article class="file">
+          <h3>Parent Controls — COMING SOON</h3>
+          <p>Future family settings and controls are planned. No parent controls or family settings are available now.</p>
+        </article>
+      </div>
+      <p class="note"><strong>Displayed notice:</strong> “Parent accounts, learning dashboards and parental controls are not available in this demo yet.”</p>
+    </section>
+
+    <section class="section">
+      <h2>3. How navigation works</h2>
+      <div class="flow" role="img" aria-label="The welcome screen pushes the Parent Corner preview with Navigator. The preview AppBar provides a back button that pops the route to Welcome.">
+        <div class="node"><strong>Welcome</strong><span>Parent Corner button</span></div>
+        <div class="node"><strong>Navigator.push</strong><span>Opens a material route</span></div>
+        <div class="node"><strong>Parent Corner</strong><span>Informational preview page</span></div>
+        <div class="node"><strong>Back button</strong><span>Returns to Welcome</span></div>
+      </div>
+      <p>The screen uses Flutter's built-in navigation and layout widgets. It does not need a new route package, account service, or data source.</p>
+    </section>
+
+    <section class="section">
+      <h2>4. Files and Flutter concepts</h2>
+      <div class="file-grid">
+        <article class="file">
+          <h3><code>lib/features/welcome/presentation/welcome_screen.dart</code></h3>
+          <p>Adds a themed Parent Corner button near the bottom of Welcome. Its callback pushes the preview screen using the existing Navigator pattern.</p>
+        </article>
+        <article class="file">
+          <h3><code>lib/features/parent_corner/presentation/parent_corner_preview_screen.dart</code></h3>
+          <p>Contains the screen, its four static preview descriptions, and a private reusable card widget. It reads colors and text styles from the existing app theme.</p>
+        </article>
+        <article class="file">
+          <h3><code>test/features/parent_corner/parent_corner_preview_screen_test.dart</code></h3>
+          <p>Checks navigation, page content, Coming Soon labels, absence of controls and dashboard values, and layout at desktop and mobile test sizes.</p>
+        </article>
+        <article class="file">
+          <h3><code>docs/phase7.html</code></h3>
+          <p>This beginner-friendly guide. It uses HTML and CSS only; it adds no application dependency.</p>
+        </article>
+      </div>
+      <pre><code>WelcomeScreen
+  -> Navigator.push(MaterialPageRoute)
+  -> ParentCornerPreviewScreen
+  -> AppBar back button pops to Welcome</code></pre>
+      <p><strong>Widget:</strong> A Flutter screen, button, card, or text label is a widget. <strong>Navigator:</strong> It moves between pages. <strong>Responsive layout:</strong> LayoutBuilder chooses one card column on narrow screens and two columns on wider screens.</p>
+    </section>
+
+    <section class="section">
+      <h2>5. Checks actually run</h2>
+      <div class="results">
+        <div class="result"><strong class="pass">flutter analyze — Passed</strong><span>Reported “No issues found!”.</span></div>
+        <div class="result"><strong class="partial">Normal targeted flutter test — Windows shader failure</strong><span>The command failed before executing tests: Flutter's <code>impellerc</code> could not write shader assets under <code>unit_test_assets</code>.</span></div>
+        <div class="result"><strong class="pass">Targeted tests with --no-test-assets — Passed</strong><span>All 6 tests passed: 3 Parent Corner tests and 3 existing Welcome widget tests. Asset bundling, including shader compilation, was skipped.</span></div>
+        <div class="result"><strong class="pass">Flutter Web build — Passed</strong><span>Built successfully to <code>%TEMP%\nammaworld-phase7\web</code>, outside the OneDrive repository.</span></div>
+        <div class="result"><strong class="pass">git diff --check — Passed</strong><span>No whitespace errors were reported for tracked changes. The new HTML file was also checked separately for trailing whitespace and valid tag nesting.</span></div>
+        <div class="result"><strong class="partial">Manual Chrome walkthrough — Not run</strong><span>Automated widget tests checked navigation and layout sizes. They are not a manual browser walkthrough.</span></div>
+      </div>
+      <h3>Commands run</h3>
+      <pre><code>flutter analyze
+flutter test test\features\parent_corner\parent_corner_preview_screen_test.dart test\widget_test.dart
+flutter test --no-test-assets test\features\parent_corner\parent_corner_preview_screen_test.dart test\widget_test.dart
+$output = Join-Path $env:TEMP 'nammaworld-phase7\web'
+flutter build web --output="$output"
+git diff --check</code></pre>
+      <p class="warning"><strong>Test limitation:</strong> The passing test command skips test-asset bundling and covers only the requested Parent Corner and Welcome tests. It does not prove the normal Windows shader compilation step works or that every project test passes.</p>
+    </section>
+
+    <section class="section">
+      <h2>6. Run and manually check the app</h2>
+      <h3>Launch from VS Code</h3>
+      <p>Open a terminal at the repository root and run:</p>
+      <pre><code>flutter run -d chrome</code></pre>
+      <p>This command was not launched in Chrome during Phase 7. If Flutter reports the known OneDrive build-directory access issue, use the verified Windows workaround documented in the <a href="phase4.html">Phase 4 guide</a>. That workaround changes a machine-wide Flutter setting, so check the current setting before changing or restoring it.</p>
+      <h3>Manual checklist</h3>
+      <ol>
+        <li>On Welcome, locate the Parent Corner entry below the discovery choices and open it.</li>
+        <li>Check for the Parent Corner heading, friendly introduction, and prominent UNDER PROGRESS status.</li>
+        <li>Check the four cards: Child Safety, Learning Journey, Parent Resources, and Parent Controls. Each should say COMING SOON.</li>
+        <li>Confirm the exact demo limitation notice is visible.</li>
+        <li>At desktop width, check the two-column card layout. At about 390 px, check that cards stack, text remains readable, and no horizontal scrolling or clipping appears.</li>
+        <li>Use the back button and confirm Welcome returns with its room and topic choices intact.</li>
+        <li>Confirm there are no parent sign-in forms, fake progress values, learning history, or working parent controls.</li>
+      </ol>
+      <p class="note"><strong>Automated responsive result:</strong> The widget test passed at 1280 × 900 and 390 × 844 logical pixels. These are simulated Flutter test sizes, not manual Chrome observations.</p>
+    </section>
+
+    <section class="section">
+      <h2>7. What is deliberately not included</h2>
+      <ul>
+        <li>Parent accounts, sign-in, or authentication.</li>
+        <li>Learning dashboards, analytics, child activity, or fabricated history.</li>
+        <li>A resource library or interactive parent learning tips.</li>
+        <li>Family settings or active parental controls.</li>
+        <li>Child profiles, personal-data collection, backend, or database.</li>
+        <li>New AI features, dependencies, or any change to the Venus discovery and voice experience.</li>
+      </ul>
+      <p>The screen is informational only. Its safety text describes basic prototype behavior and is not a guarantee of complete safety or a parental monitoring service.</p>
+    </section>
+
+    <section class="section">
+      <h2>8. Review and Git guidance</h2>
+      <p>Review the four-file change list and actual test output before staging. A Git commit is a saved checkpoint; commit only after reviewing and testing the phase. This work was not staged, committed, or pushed.</p>
+      <p>Remaining work: manually open the app in Chrome at desktop and mobile widths. Parent accounts, dashboards, resources, and parental controls remain future work.</p>
+    </section>
+  </main>
+
+  <footer>Phase 7 learning guide · Informational Parent Corner preview · No accounts or controls</footer>
+</body>
+</html>
