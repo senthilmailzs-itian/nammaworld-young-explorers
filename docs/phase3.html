@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#126b62">
+  <meta name="description" content="A beginner-friendly guide to Phase 3 local discovery rooms in NammaWorld Young Explorers.">
+  <title>Phase 3 Learning Guide | NammaWorld Young Explorers</title>
+  <style>
+    :root {
+      --ink: #193733;
+      --muted: #58716c;
+      --teal: #126b62;
+      --teal-dark: #0c514b;
+      --mint: #e8f5ef;
+      --paper: #fffefa;
+      --canvas: #f3f7f3;
+      --sun: #f4c95d;
+      --blue: #eaf3fb;
+      --line: #dce8df;
+      --error: #9c3434;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 16px/1.65 "Segoe UI", Arial, sans-serif;
+    }
+
+    header {
+      padding: 48px 20px 38px;
+      background: linear-gradient(135deg, #0c514b, #168578);
+      color: white;
+    }
+
+    .hero, main, footer {
+      width: min(100% - 32px, 1040px);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: #d8f1e7;
+      font-size: .85rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 10px 0;
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      line-height: 1.12;
+    }
+
+    .tagline {
+      color: #fff4cb;
+      font-size: 1.12rem;
+      font-weight: 750;
+    }
+
+    .hero p { max-width: 720px; margin-bottom: 0; }
+
+    main { padding: 22px 0 42px; }
+
+    .section {
+      margin: 18px 0;
+      padding: clamp(20px, 4vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: 0 8px 26px rgb(25 55 51 / 5%);
+    }
+
+    h2 { margin: 0 0 10px; font-size: clamp(1.35rem, 4vw, 1.8rem); }
+    h3 { margin: 22px 0 8px; font-size: 1.12rem; }
+    p { margin: 10px 0; }
+
+    .lead { color: var(--muted); margin-top: 0; }
+
+    .pill-row, .grid, .diagram, .file-grid, .results {
+      display: grid;
+      gap: 12px;
+    }
+
+    .pill-row { display: flex; flex-wrap: wrap; margin-top: 20px; }
+
+    .pill {
+      padding: 6px 12px;
+      border: 1px solid rgb(255 255 255 / 28%);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 10%);
+      font-size: .88rem;
+    }
+
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card, .node, .file, .result {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: white;
+    }
+
+    .card h3, .file h3 { margin-top: 0; }
+    .card p, .file p { color: var(--muted); margin-bottom: 0; }
+
+    .note, .warning {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--teal);
+      border-radius: 0 12px 12px 0;
+      background: var(--mint);
+    }
+
+    .warning {
+      border-left-color: var(--sun);
+      background: #fff8df;
+    }
+
+    .diagram {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: stretch;
+      margin: 18px 0;
+    }
+
+    .node {
+      display: grid;
+      align-content: center;
+      min-height: 92px;
+      text-align: center;
+    }
+
+    .node strong { color: var(--teal-dark); }
+    .node span { color: var(--muted); font-size: .88rem; }
+    .arrow { display: grid; place-items: center; color: var(--teal); font-size: 1.4rem; font-weight: 800; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { color: var(--teal-dark); }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #eef4ef;
+      color: #164b42;
+      font: .9em Consolas, "Courier New", monospace;
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 12px 0;
+      padding: 16px;
+      border-radius: 12px;
+      background: #173c38;
+      color: #f3fff7;
+      line-height: 1.6;
+    }
+
+    pre code { padding: 0; background: transparent; color: inherit; }
+
+    .file-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .file code { font-weight: 750; }
+    .results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .result strong, .result span { display: block; }
+    .result span { color: var(--muted); font-size: .92rem; }
+    .pass { color: var(--teal-dark); font-weight: 800; }
+    .deferred { color: #6b5919; font-weight: 800; }
+
+    footer {
+      padding: 12px 0 34px;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      header { padding-top: 34px; }
+      .grid, .file-grid, .results { grid-template-columns: 1fr; }
+      .diagram { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); }
+      table { font-size: .92rem; }
+      th, td { padding: 9px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div class="eyebrow">NammaWorld Young Explorers · Phase 3</div>
+      <h1>Create and join discovery rooms</h1>
+      <div class="tagline">Little Voices. Big Discoveries.</div>
+      <p>This guide explains the local room prototype, how its files work together, and what the app does—and does not—do.</p>
+      <div class="pill-row">
+        <span class="pill">Flutter + Dart</span>
+        <span class="pill">Flutter Web</span>
+        <span class="pill">In-memory demo rooms</span>
+        <span class="pill">No backend or API key</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>1. What Phase 3 adds</h2>
+      <p class="lead">Children can choose a topic, create a local room with a temporary nickname, or join that room with its code. The same room service handles both flows.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Create a room</h3>
+          <p>Choose Space, Animals, or Amazing Science, enter a temporary nickname, and receive a six-character room code.</p>
+        </article>
+        <article class="card">
+          <h3>Join a room</h3>
+          <p>Enter a room code and nickname. The service checks the code and capacity, then shows the room's existing topic and child count.</p>
+        </article>
+      </div>
+      <p class="note"><strong>Honest demo label:</strong> The room is stored only in this running app. It is not shared across devices, does not connect real remote participants, and disappears when the app process restarts.</p>
+    </section>
+
+    <section class="section">
+      <h2>2. Room rules</h2>
+      <table>
+        <thead><tr><th>Rule</th><th>How Phase 3 handles it</th></tr></thead>
+        <tbody>
+          <tr><td>Minimum: 2 children</td><td>A room can wait with its creator as child 1. At 2 children it is marked ready for a future discovery phase; no session starts in Phase 3.</td></tr>
+          <tr><td>Maximum: 3 children</td><td>The service rejects another child once the room has three.</td></tr>
+          <tr><td>Available seats</td><td>Calculated as 3 minus the number of child participants.</td></tr>
+          <tr><td>Temporary nicknames</td><td>Nicknames are trimmed, limited to 20 characters, and unique within a room regardless of letter case.</td></tr>
+          <tr><td>AI Discovery Guide</td><td>Not implemented in this phase. Future guide identity must remain separate from child participants and must not count as a child.</td></tr>
+        </tbody>
+      </table>
+      <p>Room codes use six uppercase characters from an alphabet that avoids easily confused letters and digits. Codes are unique within this in-memory service—not globally unique or secure access credentials.</p>
+    </section>
+
+    <section class="section">
+      <h2>3. How Create and Join connect</h2>
+      <h3>Create flow</h3>
+      <div class="diagram" role="img" aria-label="Choose a topic, enter a temporary nickname, create a room through the shared local service, then view the waiting room and code.">
+        <div class="node"><strong>Welcome</strong><span>Select a topic</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node"><strong>Create form</strong><span>Temporary nickname</span></div>
+        <div class="node"><strong>Local service</strong><span>Create room and code</span></div>
+      </div>
+      <div class="diagram" role="img" aria-label="The waiting room displays the room code, topic, child count, available seats, and local demo notice.">
+        <div class="node"><strong>Room waiting area</strong><span>Shows current children</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node"><strong>Room code</strong><span>Selectable and readable</span></div>
+        <div class="node"><strong>Availability</strong><span>Count and seats</span></div>
+      </div>
+
+      <h3>Join flow</h3>
+      <div class="diagram" role="img" aria-label="Enter a room code and nickname, validate and find the room through the same local service, then display the updated waiting room.">
+        <div class="node"><strong>Join form</strong><span>Code and nickname</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node"><strong>Same service</strong><span>Normalize and validate</span></div>
+        <div class="node"><strong>Waiting area</strong><span>Room topic and count</span></div>
+      </div>
+      <p>“Back to welcome” keeps the room available in the current app session so another temporary nickname can join in the local demo. “Leave room” removes that participant; an empty room is removed.</p>
+    </section>
+
+    <section class="section">
+      <h2>4. What is in memory?</h2>
+      <p>The <code>LocalRoomService</code> keeps a map of room codes to room objects in the app process. Each room stores its code, topic, and child participants. Create and Join screens receive the same service instance from <code>NammaWorldApp</code>.</p>
+      <p>Nothing writes these rooms to a file, database, browser storage, or server. Restarting the app creates a new service and an empty room map. Another device or browser tab also has a different app instance and cannot see this map.</p>
+      <p>Each join form gets a request ID once. If that form retries the same join, the service returns the existing membership instead of adding a second entry. The service also rejects a duplicate nickname in the same room. Because this demo has no accounts or identity checks, it cannot know whether two different nicknames belong to the same real child.</p>
+      <p class="warning"><strong>Not multiplayer:</strong> A room code is a lookup key only inside this running demo. It does not send room data over the network or connect children on different devices.</p>
+    </section>
+
+    <section class="section">
+      <h2>5. Important files and how they connect</h2>
+      <p>The Phase 2 welcome screen and theme are retained. The old room placeholder was replaced by the Phase 3 room forms.</p>
+      <div class="file-grid">
+        <article class="file"><h3>Application and welcome</h3>
+          <p><code>lib/app/nammaworld_app.dart</code><br>Creates one room service for this app instance and passes it to the welcome screen.</p>
+          <p><code>lib/features/welcome/presentation/welcome_screen.dart</code><br>Keeps the selected topic, asks the child to choose one before Create, and routes Create and Join to separate screens.</p>
+          <p><code>lib/features/welcome/presentation/widgets/topic_preview_card.dart</code><br>Existing reusable card for the three topic choices. It remains unchanged.</p>
+          <p><code>lib/core/theme/app_theme.dart</code><br>Existing teal Material 3 theme. It remains unchanged.</p>
+        </article>
+        <article class="file"><h3>Room data and service</h3>
+          <p><code>lib/features/rooms/models/child_participant.dart</code><br>Represents a temporary nickname and local participant/request ID.</p>
+          <p><code>lib/features/rooms/models/discovery_room.dart</code><br>Stores a room's code, topic, and immutable child list; derives count, free seats, and future-session readiness.</p>
+          <p><code>lib/features/rooms/services/room_service.dart</code><br>Defines the service operations and typed error codes with friendly messages.</p>
+          <p><code>lib/features/rooms/data/local_room_service.dart</code><br>Enforces room, code, nickname, duplicate, and capacity rules in a local map.</p>
+          <p><code>lib/features/rooms/data/room_code_generator.dart</code><br>Creates six-character readable codes and supports injected generation in tests.</p>
+        </article>
+        <article class="file"><h3>Room screens</h3>
+          <p><code>lib/features/rooms/presentation/create_room_screen.dart</code><br>Collects a temporary nickname and creates a room for the selected topic.</p>
+          <p><code>lib/features/rooms/presentation/join_room_screen.dart</code><br>Collects a code and nickname, then displays typed service errors for retry.</p>
+          <p><code>lib/features/rooms/presentation/room_waiting_screen.dart</code><br>Shows waiting/readiness feedback, local-demo limitations, and Back/Leave actions.</p>
+          <p><code>lib/features/rooms/presentation/widgets/room_information_card.dart</code><br>Reusable room code, topic, child count, seat count, and participant display.</p>
+        </article>
+        <article class="file"><h3>Tests and guide</h3>
+          <p><code>test/widget_test.dart</code><br>Retains the welcome, topic selection, and responsive-layout tests.</p>
+          <p><code>test/features/rooms/room_service_test.dart</code><br>Tests generation, creation, joining, validation, retries, limits, and leaving.</p>
+          <p><code>test/features/rooms/room_flow_test.dart</code><br>Tests Create/Join UI, messages, back/leave actions, and narrow/desktop layouts.</p>
+          <p><code>docs/phase3.html</code><br>This beginner-friendly guide.</p>
+        </article>
+      </div>
+      <p><strong>Removed:</strong> <code>lib/features/welcome/presentation/room_entry_placeholder_screen.dart</code> was the Phase 2 placeholder and is no longer needed after real local room flows replaced it.</p>
+      <p><strong>Updated:</strong> <code>README.md</code> now describes the current Phase 3 local demo instead of claiming the repository is still Phase 1 only.</p>
+      <p><strong>Unchanged:</strong> <code>docs/phase1.html</code>, <code>docs/prerequisites.html</code>, <code>docs/phase2.html</code>, the three frozen <code>.github/</code> instruction files, and <code>pubspec.yaml</code>.</p>
+    </section>
+
+    <section class="section">
+      <h2>6. Flutter and Dart ideas used</h2>
+      <div class="grid">
+        <article class="card"><h3>Models</h3><p>Dart classes hold room and child data. The room exposes calculated values so the count and seat total stay in sync.</p></article>
+        <article class="card"><h3>Service abstraction</h3><p><code>RoomService</code> names the operations the UI needs. <code>LocalRoomService</code> implements them without a server.</p></article>
+        <article class="card"><h3>Dependency sharing</h3><p>The app creates the service once and passes the same object to both flows. This keeps local data visible to Create and Join.</p></article>
+        <article class="card"><h3>Navigator</h3><p>Flutter's built-in navigation opens forms and replaces them with the waiting area. No routing package was added.</p></article>
+        <article class="card"><h3>Form validation</h3><p>Widgets show quick field hints. The room service repeats the important checks so invalid calls cannot bypass business rules.</p></article>
+        <article class="card"><h3>Typed domain errors</h3><p>The service raises a <code>RoomServiceException</code> with a specific code. Screens catch that expected type and show its friendly message.</p></article>
+        <article class="card"><h3>Responsive layout</h3><p>Scrollable forms use available width and a maximum content width. Widget tests cover desktop and phone-sized logical viewports.</p></article>
+        <article class="card"><h3>Idempotency</h3><p>A form keeps its request ID for retries. Repeating a successful request returns the current room without increasing the child count again.</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>7. Run and validate the app</h2>
+      <p>Open the repository in VS Code and use Terminal → New Terminal. Run these commands from the folder containing <code>pubspec.yaml</code>:</p>
+      <pre><code>flutter pub get
+flutter run -d chrome</code></pre>
+      <p>To run checks or build the browser version:</p>
+      <pre><code>flutter analyze
+flutter test
+flutter build web</code></pre>
+      <p>On this computer Flutter is configured with <code>flutter config --build-dir=build/phase2</code>. This is a global Flutter setting, not a repository setting. The successful web build output is <code>build/phase2/web</code>, and the repository's <code>/build/</code> ignore rule excludes it from Git.</p>
+      <p>To restore Flutter's default build directory, run <code>flutter config --build-dir=""</code>. The earlier Windows cleanup problem may return: using a separate build directory worked as a workaround, but did not repair the original filesystem/permission issue.</p>
+      <h3>Manual test checklist</h3>
+      <ol>
+        <li>Select Animals, then Create a room. Enter a temporary nickname and check the topic, code, count of 1, and 2 available seats.</li>
+        <li>Use Back to welcome and keep the room open. Choose Join a room, enter that code and a different nickname.</li>
+        <li>Confirm the joined view shows the same topic, 2 children, and 1 seat available.</li>
+        <li>Try a malformed code, a valid-looking code that does not exist, and a duplicate nickname. Read each friendly message and retry.</li>
+        <li>Fill a room to 3 children in the demo/test setup, then confirm the service rejects another child as full.</li>
+        <li>Use Leave room and confirm you return to welcome. Resize the browser to desktop and phone widths.</li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>8. Manual Browser Testing Results (Chrome)</h2>
+      <p class="lead">These are the results reported from manual testing in Chrome. They are separate from the automated Flutter tests listed in the next section.</p>
+      <ol>
+        <li>Created a Space discovery room. The app generated <code>XA2K3F</code>, and the room was joined using that code.</li>
+        <li>Tried an invalid room code and received the expected error.</li>
+        <li>Added children until the room had three participants. The waiting room displayed <strong>3 of 3</strong> participants and <strong>0</strong> available seats.</li>
+        <li>Tried to join the full room with a fourth nickname. The app displayed: <q>This room already has three children and is full.</q></li>
+        <li>Tried to join with a duplicate nickname and received the appropriate validation error. The exact displayed wording was not recorded.</li>
+      </ol>
+      <p class="note"><strong>Local demo scope:</strong> These checks were performed in one running local app session. <code>XA2K3F</code> is an example from that session, not a permanent or reusable room code. The participants were local demo entries; this test does not demonstrate cross-device room sharing or real multiplayer.</p>
+    </section>
+
+    <section class="section">
+      <h2>9. Automated checks actually run for Phase 3</h2>
+      <div class="results">
+        <div class="result"><strong class="pass">flutter pub get — Passed</strong><span>Dependencies resolved. No package was added for room functionality.</span></div>
+        <div class="result"><strong class="pass">flutter analyze — Passed</strong><span>Final run reported “No issues found!”.</span></div>
+        <div class="result"><strong class="pass">flutter test — Passed</strong><span>All 19 tests passed: 10 service tests, 6 room-flow tests, and 3 retained welcome tests.</span></div>
+        <div class="result"><strong class="pass">flutter build web — Passed</strong><span>Built to <code>build/phase2/web</code>. Flutter also printed an informational Wasm dry-run notice; the standard web build succeeded.</span></div>
+      </div>
+      <p class="warning"><strong>Screenshots:</strong> No actual browser-test screenshot image is available in the repository, so none is included.</p>
+    </section>
+
+    <section class="section">
+      <h2>10. Features deliberately deferred</h2>
+      <ul>
+        <li>Backend, Firebase, internet networking, cross-device rooms, and real multiplayer.</li>
+        <li>AI Discovery Guide behavior or AI-generated responses.</li>
+        <li>Microphone, speech recognition, and audio recording.</li>
+        <li>Persistent accounts or room storage; rooms disappear when the app restarts.</li>
+        <li>Starting a discovery session, discussion turns, challenges, summaries, and Parent Corner.</li>
+        <li>Tamil and Tanglish translations. The project is prepared for future language support but these screens remain in simple English.</li>
+      </ul>
+      <p class="note">The UI uses temporary nicknames only. It does not ask for a child's real name, email, phone number, or address. A local demo is not a safety guarantee or a substitute for a reviewed production service.</p>
+    </section>
+
+    <section class="section">
+      <h2>11. Git review before a future commit</h2>
+      <p>Review the exact files and test results before staging. These commands inspect changes and do not commit or push:</p>
+      <pre><code>git status --short --branch
+git diff --check
+git diff</code></pre>
+      <p>Stage only the approved Phase 3 files after review. A commit saves a local checkpoint; a push sends it to GitHub. <strong>No Phase 3 commit or push was made.</strong></p>
+    </section>
+  </main>
+
+  <footer>Phase 3 learning guide · Local room demo · No external services required</footer>
+</body>
+</html>

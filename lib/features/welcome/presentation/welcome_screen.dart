@@ -1,10 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'room_entry_placeholder_screen.dart';
+import '../../rooms/presentation/create_room_screen.dart';
+import '../../rooms/presentation/join_room_screen.dart';
+import '../../rooms/services/room_service.dart';
 import 'widgets/topic_preview_card.dart';
 
 class WelcomeScreen extends StatefulWidget {
-  const WelcomeScreen({super.key});
+  const WelcomeScreen({super.key, required this.roomService});
+
+  final RoomService roomService;
 
   @override
   State<WelcomeScreen> createState() => _WelcomeScreenState();
@@ -113,12 +117,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           Semantics(
                             liveRegion: true,
                             child: Text(
-                              '$selectedTopic selected. Discovery sessions '
-                              'are coming in a later phase.',
+                              '$selectedTopic selected. We will use it for '
+                              'your room.',
                               textAlign: TextAlign.center,
                               style: Theme.of(context).textTheme.bodyMedium
                                   ?.copyWith(
-                                    color: Theme.of(context).colorScheme.primary,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .primary,
                                     fontWeight: FontWeight.w600,
                                   ),
                             ),
@@ -160,17 +166,15 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         Expanded(
           child: Text(
             'NammaWorld Young Explorers',
-            style: Theme.of(
-              context,
-            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.w800),
           ),
         ),
         if (MediaQuery.sizeOf(context).width >= 680)
           Text(
             'Tamil  ·  Tanglish  ·  English',
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
+            style: Theme.of(context).textTheme.labelLarge
+                ?.copyWith(color: colorScheme.onSurfaceVariant),
           ),
       ],
     );
@@ -235,7 +239,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   Widget _buildRoomActions(BuildContext context, bool isCompact) {
     final createButton = FilledButton.icon(
       key: const ValueKey('create-room-button'),
-      onPressed: () => _openRoomPlaceholder(context, RoomEntryAction.create),
+      onPressed: () => _openCreateRoom(context),
       icon: const Icon(Icons.add_rounded),
       label: const Text('Create a room'),
       style: FilledButton.styleFrom(
@@ -245,7 +249,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     );
     final joinButton = OutlinedButton.icon(
       key: const ValueKey('join-room-button'),
-      onPressed: () => _openRoomPlaceholder(context, RoomEntryAction.join),
+      onPressed: () => _openJoinRoom(context),
       icon: const Icon(Icons.meeting_room_outlined),
       label: const Text('Join a room'),
       style: OutlinedButton.styleFrom(
@@ -257,11 +261,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     if (isCompact) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          createButton,
-          const SizedBox(height: 10),
-          joinButton,
-        ],
+        children: [createButton, const SizedBox(height: 10), joinButton],
       );
     }
 
@@ -274,13 +274,29 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     );
   }
 
-  Future<void> _openRoomPlaceholder(
-    BuildContext context,
-    RoomEntryAction action,
-  ) {
-    return Navigator.of(context).push(
+  void _openCreateRoom(BuildContext context) {
+    final topic = _selectedTopic;
+    if (topic == null) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          const SnackBar(content: Text('Pick a topic before creating a room.')),
+        );
+      return;
+    }
+
+    Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (context) => RoomEntryPlaceholderScreen(action: action),
+        builder: (context) =>
+            CreateRoomScreen(topic: topic, roomService: widget.roomService),
+      ),
+    );
+  }
+
+  void _openJoinRoom(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => JoinRoomScreen(roomService: widget.roomService),
       ),
     );
   }

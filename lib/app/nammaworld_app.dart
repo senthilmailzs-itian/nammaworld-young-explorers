@@ -1,10 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/app_theme.dart';
+import '../features/rooms/data/local_room_service.dart';
+import '../features/rooms/services/room_service.dart';
 import '../features/welcome/presentation/welcome_screen.dart';
 
-class NammaWorldApp extends StatelessWidget {
-  const NammaWorldApp({super.key});
+class NammaWorldApp extends StatefulWidget {
+  const NammaWorldApp({super.key, this.roomService});
+
+  final RoomService? roomService;
+
+  @override
+  State<NammaWorldApp> createState() => _NammaWorldAppState();
+}
+
+class _NammaWorldAppState extends State<NammaWorldApp> {
+  late final RoomService _roomService =
+      widget.roomService ?? LocalRoomService();
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +24,7 @@ class NammaWorldApp extends StatelessWidget {
       title: 'NammaWorld Young Explorers',
       theme: AppTheme.light,
       debugShowCheckedModeBanner: false,
-      home: const WelcomeScreen(),
+      home: WelcomeScreen(roomService: _roomService),
     );
   }
 }

@@ -17,44 +17,6 @@ void main() {
     expect(find.text('Amazing Science'), findsOneWidget);
   });
 
-  testWidgets('Create Room explains the placeholder and returns home', (
-    tester,
-  ) async {
-    await tester.pumpWidget(const NammaWorldApp());
-    await tester.tap(find.byKey(const ValueKey('create-room-button')));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Create a room'), findsOneWidget);
-    expect(
-      find.textContaining('Room creation is coming in Phase 3.'),
-      findsOneWidget,
-    );
-
-    await tester.tap(find.byKey(const ValueKey('placeholder-back')));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Little Voices. Big Discoveries.'), findsOneWidget);
-  });
-
-  testWidgets('Join Room explains the placeholder and returns home', (
-    tester,
-  ) async {
-    await tester.pumpWidget(const NammaWorldApp());
-    await tester.tap(find.byKey(const ValueKey('join-room-button')));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Join a room'), findsOneWidget);
-    expect(
-      find.textContaining('Joining a room, including room-code checks'),
-      findsOneWidget,
-    );
-
-    await tester.tap(find.byKey(const ValueKey('placeholder-back')));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Little Voices. Big Discoveries.'), findsOneWidget);
-  });
-
   testWidgets('selecting a topic gives visible feedback', (tester) async {
     await tester.pumpWidget(const NammaWorldApp());
     final spaceCard = find.byKey(const ValueKey('topic-space'));
@@ -64,9 +26,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.text(
-        'Space selected. Discovery sessions are coming in a later phase.',
-      ),
+      find.text('Space selected. We will use it for your room.'),
       findsOneWidget,
     );
     expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
