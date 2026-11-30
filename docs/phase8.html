@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#126b62">
+  <meta name="description" content="A beginner-friendly guide to Docker and the Flutter Web launch for NammaWorld Young Explorers.">
+  <title>Phase 8 Learning Guide | NammaWorld Young Explorers</title>
+  <style>
+    :root {
+      --ink: #193733;
+      --muted: #58716c;
+      --teal: #126b62;
+      --teal-dark: #0c514b;
+      --mint: #e8f5ef;
+      --paper: #fffefa;
+      --canvas: #f3f7f3;
+      --sun: #f4c95d;
+      --line: #dce8df;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 16px/1.65 "Segoe UI", Arial, sans-serif;
+    }
+
+    header {
+      padding: 48px 20px 38px;
+      background: linear-gradient(135deg, #0c514b, #168578);
+      color: white;
+    }
+
+    .hero, main, footer {
+      width: min(100% - 32px, 1040px);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: #d8f1e7;
+      font-size: .85rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 10px 0;
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      line-height: 1.12;
+    }
+
+    h2 { margin: 0 0 10px; font-size: clamp(1.35rem, 4vw, 1.8rem); }
+    h3 { margin: 22px 0 8px; font-size: 1.12rem; }
+    p { margin: 10px 0; }
+
+    .tagline {
+      color: #fff4cb;
+      font-size: 1.12rem;
+      font-weight: 750;
+    }
+
+    .hero p { max-width: 720px; margin-bottom: 0; }
+    main { padding: 22px 0 42px; }
+
+    .section {
+      margin: 18px 0;
+      padding: clamp(20px, 4vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: 0 8px 26px rgb(25 55 51 / 5%);
+    }
+
+    .lead { color: var(--muted); margin-top: 0; }
+    .grid, .flow, .file-grid, .results {
+      display: grid;
+      gap: 12px;
+    }
+
+    .grid, .file-grid, .results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card, .node, .file, .result {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: white;
+    }
+
+    .card h3, .file h3 { margin-top: 0; }
+    .card p, .file p { color: var(--muted); margin-bottom: 0; }
+
+    .note, .warning {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--teal);
+      border-radius: 0 12px 12px 0;
+      background: var(--mint);
+    }
+
+    .warning {
+      border-left-color: var(--sun);
+      background: #fff8df;
+    }
+
+    .flow {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: stretch;
+      margin: 18px 0;
+    }
+
+    .node {
+      display: grid;
+      align-content: center;
+      min-height: 100px;
+      text-align: center;
+    }
+
+    .node strong { color: var(--teal-dark); }
+    .node span { color: var(--muted); font-size: .88rem; }
+
+    pre {
+      overflow-x: auto;
+      padding: 16px;
+      border-radius: 14px;
+      background: #183b37;
+      color: #f5fff9;
+      font: .9rem/1.6 Consolas, monospace;
+    }
+
+    code { font-family: Consolas, monospace; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: var(--mint); }
+    .pass { color: #126b42; }
+    .blocked { color: #805500; }
+    .result strong, .result span { display: block; }
+    .result span { margin-top: 6px; color: var(--muted); }
+    footer { padding: 4px 0 28px; color: var(--muted); text-align: center; }
+
+    @media (max-width: 700px) {
+      .grid, .file-grid, .results { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      th, td { padding: 8px 6px; }
+    }
+
+    @media (max-width: 420px) {
+      .flow { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div class="eyebrow">NammaWorld Young Explorers · Phase 8</div>
+      <h1>One command to launch the web app</h1>
+      <p class="tagline">Little Voices. Big Discoveries.</p>
+      <p>Docker is configured to build the actual Flutter Web app inside a container and serve it with Nginx. The Compose file is valid, but this machine's Docker Engine was unavailable during verification.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>1. What Phase 8 adds</h2>
+      <p class="lead">The goal is to make the app easy to run without installing Flutter on the host computer.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Build inside Docker</h3>
+          <p>The build stage obtains Flutter dependencies and runs a release web build using the project source. Host-generated <code>build</code> and <code>.dart_tool</code> files are excluded from the build context.</p>
+        </article>
+        <article class="card">
+          <h3>Serve with Nginx</h3>
+          <p>A small Nginx runtime image serves the generated Flutter Web files. Compose maps the host's port 8080 to container port 80.</p>
+        </article>
+      </div>
+      <p class="note"><strong>Target launch:</strong> Run <code>docker compose up --build</code>, then visit <code>http://localhost:8080</code>. Docker Engine must be running first.</p>
+    </section>
+
+    <section class="section">
+      <h2>2. Docker architecture</h2>
+      <div class="flow" role="img" aria-label="Docker Compose builds a Flutter image. The build stage runs flutter pub get and flutter build web. Nginx serves the compiled files on host port 8080.">
+        <div class="node"><strong>Compose</strong><span>Builds and starts the service</span></div>
+        <div class="node"><strong>Flutter build stage</strong><span>Fetches packages and compiles web assets</span></div>
+        <div class="node"><strong>Nginx runtime</strong><span>Serves production web files</span></div>
+        <div class="node"><strong>Browser</strong><span>http://localhost:8080</span></div>
+      </div>
+      <p>The multi-stage Dockerfile keeps Flutter tooling in the build stage. The final image contains Nginx and the generated web files, not the Flutter SDK.</p>
+      <p>The <code>.dockerignore</code> excludes host build output, Dart tool state, Git metadata, and environment files. This prevents a local OneDrive build folder from being copied into or required by the container build.</p>
+    </section>
+
+    <section class="section">
+      <h2>3. Files and configuration</h2>
+      <div class="file-grid">
+        <article class="file">
+          <h3><code>Dockerfile</code></h3>
+          <p>Uses the Cirrus Labs Flutter stable image to run <code>flutter pub get</code> and <code>flutter build web --release</code>, then copies <code>build/web</code> into an Nginx Alpine image.</p>
+        </article>
+        <article class="file">
+          <h3><code>docker-compose.yml</code></h3>
+          <p>Builds the local image, publishes host port <code>8080</code> to Nginx port <code>80</code>, and restarts the service unless it is stopped.</p>
+        </article>
+        <article class="file">
+          <h3><code>.dockerignore</code></h3>
+          <p>Keeps generated Flutter files, local environment files, and repository metadata out of the Docker build context.</p>
+        </article>
+        <article class="file">
+          <h3><code>.env.example</code></h3>
+          <p>Explains that this demo needs no environment variables or API keys. The app does not require a real <code>.env</code> file.</p>
+        </article>
+        <article class="file">
+          <h3><code>README.md</code></h3>
+          <p>The Run locally section includes Docker prerequisites, launch command, browser URL, and stop instructions.</p>
+        </article>
+        <article class="file">
+          <h3><code>docs/phase8.html</code></h3>
+          <p>This beginner-friendly guide. It uses HTML and CSS only; it adds no app dependency.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>4. Prerequisites and launch</h2>
+      <ul>
+        <li>Docker Desktop, or another running Docker Engine.</li>
+        <li>Docker Compose v2 or newer.</li>
+        <li>Network access during the first build to download the Flutter and Nginx images and Flutter packages.</li>
+      </ul>
+      <p>Flutter and Chrome do not need to be installed on the host to build and serve the container. Open a terminal in the repository root and run:</p>
+      <pre><code>docker compose up --build</code></pre>
+      <p>When the service starts, open <a href="http://localhost:8080">http://localhost:8080</a>. The command stays attached to the terminal so its logs remain visible.</p>
+      <h3>Stop the app</h3>
+      <p>Press <code>Ctrl+C</code> in the running terminal, then remove the stopped container and network:</p>
+      <pre><code>docker compose down</code></pre>
+      <p>No API key, backend, database, or <code>.env</code> file is needed. The example environment file contains no secrets.</p>
+    </section>
+
+    <section class="section">
+      <h2>5. Verification actually performed</h2>
+      <div class="results">
+        <div class="result"><strong class="pass">docker --version — Passed</strong><span>Docker version 29.2.1, build a5c7197.</span></div>
+        <div class="result"><strong class="pass">docker compose version — Passed</strong><span>Docker Compose version v5.1.0.</span></div>
+        <div class="result"><strong class="blocked">docker info — Engine unavailable</strong><span>The CLI could not connect to the Docker Desktop Linux Engine named pipe. Exact error: <code>failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.</code></span></div>
+        <div class="result"><strong class="pass">docker compose config — Passed</strong><span>Compose parsed the configuration and resolved the service to host port 8080 and container port 80. This check does not need a running Engine.</span></div>
+        <div class="result"><strong class="blocked">docker compose up --build — Blocked</strong><span>It stopped before building because the same Docker Engine named pipe was unavailable. No Docker image or container was created.</span></div>
+        <div class="result"><strong class="blocked">HTTP and browser smoke test — Not run</strong><span>The container did not start, so localhost:8080, the Welcome screen, and Venus discovery could not be checked through Docker.</span></div>
+      </div>
+      <p>The Flutter Web build was previously verified outside OneDrive during Phase 7. That is not evidence that the Docker image built successfully; the Docker build remains unverified until the Engine is available.</p>
+    </section>
+
+    <section class="section">
+      <h2>6. Common errors and fixes</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Docker named pipe or daemon error</h3>
+          <p>Start Docker Desktop and wait until its Engine is ready. Then run <code>docker info</code> and confirm it shows Server information before retrying Compose.</p>
+        </article>
+        <article class="card">
+          <h3>Port 8080 is already in use</h3>
+          <p>Stop the other service using port 8080, or change the host side of the Compose port mapping and visit the matching local port.</p>
+        </article>
+        <article class="card">
+          <h3>Image or package download fails</h3>
+          <p>Check network access and try the build again. The first run downloads the build and runtime images and resolves Flutter packages inside the container.</p>
+        </article>
+        <article class="card">
+          <h3>Do not supply secrets</h3>
+          <p>This demo has no configured API integrations. Do not put keys in the Dockerfile, Compose file, source code, or a committed environment file.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>7. Limitations and next verification</h2>
+      <ul>
+        <li>Docker image build, container running status, HTTP response, and in-browser discovery flow are not verified because Docker Engine was unavailable.</li>
+        <li>The container serves a static Flutter Web build. It does not add a backend, database, accounts, or live AI.</li>
+        <li>Child speech recognition still depends on browser support and permission. The Docker server does not provide speech recognition.</li>
+        <li>When Docker Engine is ready, run <code>docker compose up --build</code>, open <code>http://localhost:8080</code>, confirm Welcome appears, and enter the existing room flow to verify Venus discovery.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>8. Review and Git guidance</h2>
+      <p>Review the exact Docker and documentation changes before staging. A commit is a saved checkpoint; commit only after reviewing the diff and completing the Engine-dependent verification. No files were staged, committed, or pushed.</p>
+    </section>
+  </main>
+
+  <footer>Phase 8 learning guide · Flutter Web in Docker · Engine verification still required</footer>
+</body>
+</html>

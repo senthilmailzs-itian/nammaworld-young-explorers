@@ -1,0 +1,13 @@
+.git/
+.github/
+.vscode/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+build/
+coverage/
+*.log
+.env
+.env.*
+!.env.example

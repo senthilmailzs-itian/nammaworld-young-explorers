@@ -65,6 +65,21 @@ flutter pub get
 flutter run -d chrome
 ```
 
+### Docker launch
+
+Prerequisites: Docker Desktop or another running Docker Engine with Docker
+Compose. From the repository root, build the Flutter Web app inside Docker and
+start the Nginx server:
+
+```shell
+docker compose up --build
+```
+
+Open [http://localhost:8080](http://localhost:8080). The command runs in the
+foreground; press `Ctrl+C` to stop it, then run `docker compose down` to remove
+the container and network. No `.env` file, API key, or external service is
+needed. `.env.example` is included to make that clear.
+
 ### Windows OneDrive launch workaround
 
 The normal launch failed on this computer because Flutter could not access
